@@ -15,6 +15,9 @@ export default function Footer() {
           >
             Instagram
           </a>
+          <Link href="/support" className="transition-colors hover:text-injera">
+            Support
+          </Link>
           <Link href="/privacy" className="transition-colors hover:text-injera">
             Privacy
           </Link>
