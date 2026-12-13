@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 const routes: Array<{ path: string; priority: number; changeFrequency: "weekly" | "monthly" }> = [
   { path: "", priority: 1, changeFrequency: "weekly" },
   { path: "/cooks", priority: 0.8, changeFrequency: "weekly" },
+  { path: "/support", priority: 0.4, changeFrequency: "monthly" },
   { path: "/privacy", priority: 0.3, changeFrequency: "monthly" },
   { path: "/terms", priority: 0.3, changeFrequency: "monthly" },
   { path: "/delete-account", priority: 0.3, changeFrequency: "monthly" },
