@@ -89,7 +89,7 @@ export default function SupportPage() {
               Email{" "}
               <a
                 href={`mailto:${SUPPORT_EMAIL}`}
-                className="font-semibold text-berbere underline underline-offset-4"
+                className="font-semibold text-berbere-text underline underline-offset-4"
               >
                 {SUPPORT_EMAIL}
               </a>

@@ -171,11 +171,11 @@ export default function PrivacyPage() {
           <Section title="Contact Us">
             <p>
               Email{" "}
-              <a href="mailto:support@adeneats.com" className="font-semibold text-berbere underline underline-offset-4">
+              <a href="mailto:support@adeneats.com" className="font-semibold text-berbere-text underline underline-offset-4">
                 support@adeneats.com
               </a>
               . For help or account deletion, see{" "}
-              <Link href="/support" className="font-semibold text-berbere underline underline-offset-4">
+              <Link href="/support" className="font-semibold text-berbere-text underline underline-offset-4">
                 Help &amp; Support
               </Link>
               .

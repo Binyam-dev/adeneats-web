@@ -6,6 +6,7 @@ const routes: Array<{ path: string; priority: number; changeFrequency: "weekly" 
   { path: "/support", priority: 0.4, changeFrequency: "monthly" },
   { path: "/privacy", priority: 0.3, changeFrequency: "monthly" },
   { path: "/terms", priority: 0.3, changeFrequency: "monthly" },
+  { path: "/delete-account", priority: 0.3, changeFrequency: "monthly" },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
