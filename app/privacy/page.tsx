@@ -150,7 +150,7 @@ export default function PrivacyPage() {
             <p>
               Aden Eats is a technology marketplace connecting customers with independent home cooks.
               We are not a food producer or restaurant. Meals are prepared by independent cooks in
-              private home kitchens.
+              licensed commercial kitchens.
             </p>
           </Section>
 
