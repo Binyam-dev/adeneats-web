@@ -166,7 +166,13 @@ export default function WaitlistForm({ role }: { role: WaitlistRole }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="mt-8" aria-busy={isSubmitting}>
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      className="mt-8"
+      aria-busy={isSubmitting}
+      aria-describedby={`${role}-waitlist-consent`}
+    >
       <div aria-hidden="true" className="absolute left-[-9999px] h-px w-px overflow-hidden">
         <label htmlFor={`${role}-website`}>Website</label>
         <input
@@ -252,6 +258,21 @@ export default function WaitlistForm({ role }: { role: WaitlistRole }) {
             ? "Apply to cook"
             : "Join the waitlist"}
       </button>
+
+      <p id={`${role}-waitlist-consent`} className="mt-4 text-left text-xs leading-relaxed text-injera-dim">
+        By joining, you agree that Aden Eats may email you about our launch
+        {role === "cook" ? " and cook onboarding" : ""} in your area. We use
+        your {role === "cook" ? "name, email, city, state, and specialty" : "email, city, and state"}{" "}
+        only for that. Unsubscribe anytime. See our{" "}
+        <a href="/privacy" className="text-teal-text underline underline-offset-2">
+          Privacy Policy
+        </a>{" "}
+        and{" "}
+        <a href="/terms" className="text-teal-text underline underline-offset-2">
+          Terms
+        </a>
+        .
+      </p>
 
       <p
         aria-live="polite"

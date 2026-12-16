@@ -13,7 +13,7 @@ export default function AdminPage() {
   return (
     <>
       <Nav />
-      <main className="flex-1 py-16 sm:py-20">
+      <main id="main" className="flex-1 py-16 sm:py-20">
         <Container>
           <AdminWorkspace />
         </Container>

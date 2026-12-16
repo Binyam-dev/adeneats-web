@@ -13,11 +13,11 @@
   --color-teff: #231812;        /* deep roasted brown — page background, nearly every section */
   --color-coffee-black: #110b08;
   --color-injera: #f5ebdc;      /* injera cream — primary text on dark */
-  --color-teal: #b94b2c;        /* warm clay — retained token name for compatibility */
+  --color-teal: #b2482a;        /* warm clay — retained token name for compatibility */
   --color-teal-deep: #7d2d1b;
-  --color-teal-text: #c76f56;   /* clay, lightened for 4.5:1 on teff — use for small/body text instead of --color-teal */
-  --color-berbere: #c43b1e;     /* berbere red-orange — spice/heat accent, dish photo treatments */
-  --color-berbere-text: #cf624b; /* berbere, lightened for 4.5:1 on teff — use for small/body text instead of --color-berbere */
+  --color-teal-text: #ca765e;   /* clay, lightened for 4.5:1 on teff and teff-panel — use for small/body text instead of --color-teal */
+  --color-berbere: #c03a1d;     /* berbere red-orange — spice/heat accent, dish photo treatments */
+  --color-berbere-text: #d3705b; /* berbere, lightened for 4.5:1 on teff and teff-panel — use for small/body text instead of --color-berbere */
   --color-error: #ff8f73;        /* accessible error text on teff surfaces */
   --color-gold: #e2a93b;        /* niter kibbeh gold — tibeb pattern, fidel accents, cook CTA */
 

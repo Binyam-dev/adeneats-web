@@ -19,25 +19,25 @@ const notoSerifEthiopic = Noto_Serif_Ethiopic({
 export const metadata: Metadata = {
   metadataBase: new URL("https://adeneats.com"),
   title: {
-    default: "Aden Eats — Home-cooked Habesha food, made by neighbors",
+    default: "Aden Eats — Habesha food from local cooks",
     template: "%s · Aden Eats",
   },
   description:
-    "Aden Eats is bringing home-cooked Ethiopian and Eritrean food from vetted Habesha cooks to neighbors across the DMV. Join the launch waitlist.",
+    "Aden Eats is bringing Ethiopian and Eritrean food from local Habesha cooks to the DMV. Join the launch waitlist.",
   openGraph: {
     type: "website",
     siteName: "Aden Eats",
     locale: "en_US",
     url: "https://adeneats.com",
-    title: "Aden Eats — Home-cooked Habesha food, made by neighbors",
+    title: "Aden Eats — Habesha food from local cooks",
     description:
-      "Home-cooked Habesha food is coming to the DMV. Meet Aden Eats and join the launch waitlist.",
+      "Habesha food from local cooks is coming to the DMV. Meet Aden Eats and join the launch waitlist.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aden Eats — Home-cooked Habesha food, made by neighbors",
+    title: "Aden Eats — Habesha food from local cooks",
     description:
-      "Home-cooked Habesha food is coming to the DMV. Meet Aden Eats and join the launch waitlist.",
+      "Habesha food from local cooks is coming to the DMV. Meet Aden Eats and join the launch waitlist.",
   },
 };
 
@@ -52,6 +52,12 @@ export default function RootLayout({
       className={`${workSans.variable} ${notoSerifEthiopic.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-teff text-injera font-body">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-gold focus:px-5 focus:py-3 focus:font-bold focus:text-teff"
+        >
+          Skip to main content
+        </a>
         {children}
       </body>
     </html>

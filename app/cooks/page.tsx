@@ -11,11 +11,11 @@ import StepIcon, { type StepIconName } from "@/components/StepIcon";
 export const metadata: Metadata = {
   title: "Cook with Aden",
   description:
-    "Turn your home cooking into real income. Set your own menu and prices, keep 85% of every order plus 100% of tips, and cook on your own schedule.",
+    "Turn your cooking into income. Set your own menu and prices, keep 85% of your menu prices plus 100% of tips, and cook on your own schedule.",
 };
 
 const earnings = [
-  { value: "85%", label: "of every order is yours" },
+  { value: "85%", label: "of your menu prices is yours" },
   { value: "100%", label: "of tips go to you" },
   { value: "$0", label: "to apply or join" },
 ];
@@ -31,24 +31,24 @@ const vettingSteps: { icon: StepIconName; tint: string; title: string; body: str
     icon: "search",
     tint: "bg-berbere-tint",
     title: "Review",
-    body: "A member of the Aden team walks through food safety basics with you and confirms your kitchen meets your state's home-kitchen guidelines.",
+    body: "The Aden team reviews your kitchen license, food handler certificate, and ID, and walks through food safety basics with you.",
   },
   {
     icon: "check",
     tint: "bg-gold-tint",
     title: "Approved",
-    body: "Set your menu and prices in the app, go live, and start taking orders from neighbors nearby.",
+    body: "Set your menu and prices in the app, go live, and start taking orders from customers nearby.",
   },
 ];
 
 const faqs = [
   {
     q: "Do I need a commercial kitchen?",
-    a: "No — most Aden cooks operate from their home kitchen under their state's cottage food or home-kitchen guidelines. We'll walk you through what's required in DC, Maryland, or Virginia during the review step.",
+    a: "Yes. Meals sold on Aden Eats must be prepared in a licensed kitchen, such as a commercial or shared-use (commissary) kitchen. Food from a home kitchen can't be sold on Aden Eats. You'll upload your kitchen license before approval.",
   },
   {
     q: "How and when do I get paid?",
-    a: "Aden handles payment collection in the app. You keep 85% of every order plus 100% of tips — no hidden fees.",
+    a: "Aden handles payment collection in the app and pays you through Stripe. You keep 85% of your menu prices plus 100% of tips — no hidden fees.",
   },
   {
     q: "What if I only want to cook occasionally?",
@@ -69,7 +69,7 @@ export default function CooksPage() {
     <>
       <Nav />
 
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         <section className="py-20 sm:py-24">
           <Container>
             <Reveal>
@@ -83,8 +83,8 @@ export default function CooksPage() {
                 </em>
               </h1>
               <p className="mt-5 max-w-[56ch] text-[1.05rem] text-injera-dim">
-                Turn the cooking your family already loves into real
-                earnings. Set your own menu, prices, and schedule — Aden
+                Turn the cooking your family already loves into
+                income. Set your own menu, prices, and schedule — Aden
                 handles payments, orders, and customers, so you can focus on
                 what you do best.
               </p>
@@ -121,8 +121,8 @@ export default function CooksPage() {
                 Every cook is reviewed before their first order.
               </h2>
               <p className="mt-4 max-w-[56ch] text-injera-dim">
-                We keep the bar high so neighbors can trust what shows up at
-                pickup — and so cooks who take food seriously stand out.
+                We keep the bar high so customers can trust what they
+                order — and so cooks who take food seriously stand out.
               </p>
             </Reveal>
             <div className="mt-13 grid gap-6 md:grid-cols-3">
@@ -160,20 +160,20 @@ export default function CooksPage() {
               </h2>
               <ul className="mt-6 grid max-w-[64ch] gap-3 text-injera-dim sm:grid-cols-2">
                 <li className="rounded-[var(--radius-card)] border border-border bg-teff-panel p-5 text-[0.92rem]">
-                  A kitchen that meets your state&apos;s home-kitchen or
-                  cottage food requirements.
+                  A licensed commercial or shared-use kitchen, with the
+                  license uploaded before approval.
                 </li>
                 <li className="rounded-[var(--radius-card)] border border-border bg-teff-panel p-5 text-[0.92rem]">
-                  Basic food-handler knowledge — we&apos;ll point you to the
-                  right training if you need it.
+                  A current food handler certificate, such as ServSafe —
+                  we&apos;ll point you to the right training if you need it.
                 </li>
                 <li className="rounded-[var(--radius-card)] border border-border bg-teff-panel p-5 text-[0.92rem]">
                   Clear labeling of allergens and ingredients for every dish
                   you list.
                 </li>
                 <li className="rounded-[var(--radius-card)] border border-border bg-teff-panel p-5 text-[0.92rem]">
-                  Consistent, on-time pickup windows so orders leave your
-                  kitchen hot.
+                  Safe packaging and on-time pickup or delivery, so food
+                  stays at a safe temperature.
                 </li>
               </ul>
             </Reveal>
@@ -222,7 +222,7 @@ export default function CooksPage() {
               </h2>
               <p className="mx-auto mt-4 max-w-[52ch] text-injera-dim">
                 The Aden Eats app is where approved cooks set menus, prices,
-                and pickup windows, and where neighbors place orders.
+                and pickup or delivery, and where customers place orders.
                 Coming soon to the App Store.
               </p>
               <Link
