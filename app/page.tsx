@@ -17,8 +17,10 @@ const localBusinessJsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   name: "Aden Eats",
+  legalName: "Aden Community Ventures LLC",
+  email: "support@adeneats.com",
   description:
-    "A coming-soon Ethiopian and Eritrean food marketplace connecting vetted Habesha home cooks with neighbors across the DMV.",
+    "A coming-soon Ethiopian and Eritrean food marketplace connecting local Habesha cooks with customers across the DMV.",
   url: "https://adeneats.com",
   areaServed: [
     { "@type": "AdministrativeArea", name: "Washington, DC" },
@@ -39,7 +41,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
       />
       <Nav appStoreUrl={appStoreUrl} />
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         <Hero appStoreUrl={appStoreUrl} />
         <FidelMarquee />
         <IngredientJourney />

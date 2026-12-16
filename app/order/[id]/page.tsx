@@ -53,7 +53,7 @@ export default async function CookProfilePage({
   return (
     <>
       <Nav appStoreUrl={appStoreUrl} />
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         <section className="relative overflow-hidden border-b border-border py-16 sm:py-24">
           <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_75%_30%,rgb(29_158_117_/_0.18),transparent_45%)]" />
           <Container className="relative">
@@ -77,7 +77,7 @@ export default async function CookProfilePage({
         <section className="py-20">
           <Container>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-text">Today&apos;s menu</p>
-            <h2 className="mt-3 mb-8 font-display text-display-lg text-injera">Made in this home kitchen.</h2>
+            <h2 className="mt-3 mb-8 font-display text-display-lg text-injera">Made in this kitchen.</h2>
             {cook.menu_items.length ? (
               <CookMenu cook={cook} />
             ) : (

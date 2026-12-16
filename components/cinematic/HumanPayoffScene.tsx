@@ -29,13 +29,13 @@ export default function HumanPayoffScene() {
             <div className="relative mb-8 aspect-[16/9] overflow-hidden rounded-[1.4rem] border border-injera/10">
               <Image
                 src="/images/cooks/portrait.webp"
-                alt="A local Ethiopian home cook smiling in her kitchen"
+                alt="Demonstration photo of a cook smiling in a kitchen"
                 fill
                 sizes="(max-width: 1024px) 92vw, 520px"
                 className="object-cover object-center transition-transform duration-500 hover:scale-105 motion-reduce:hover:scale-100"
               />
             </div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Cook’s home · demonstration</p>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Cook’s kitchen · demonstration</p>
             <h3 className="mt-5 font-display text-4xl text-injera">Cook what you love.</h3>
             <p className="mt-3 max-w-md text-injera-dim">Earn from your talent. Build within your community.</p>
             <motion.div

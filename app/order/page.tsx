@@ -11,7 +11,7 @@ import type { CookListing } from "@/lib/order-types";
 export const metadata: Metadata = {
   title: "Order",
   description:
-    "Browse home cooks and menus near you on Aden Eats. Ordering happens in the app — this is a preview of what's cooking.",
+    "Browse local cooks and menus near you on Aden Eats. Ordering happens in the app — this is a preview of what's cooking.",
 };
 
 export const revalidate = 60;
@@ -30,7 +30,7 @@ export default async function OrderPage() {
     <>
       <Nav appStoreUrl={appStoreUrl} />
 
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         <section className="py-20 sm:py-24">
           <Container>
             <Reveal>
@@ -41,7 +41,7 @@ export default async function OrderPage() {
                 See what&apos;s cooking near you.
               </h1>
               <p className="mt-5 max-w-[56ch] text-[1.05rem] text-injera-dim">
-                A preview of the home cooks and menus on Aden Eats. Ordering
+                A preview of the local cooks and menus on Aden Eats. Ordering
                 and pickup scheduling happen in the app.
               </p>
             </Reveal>
@@ -70,7 +70,7 @@ export default async function OrderPage() {
                   <p className="mx-auto mt-3 max-w-[48ch] text-injera-dim">
                     {error?.code === "PGRST205"
                       ? "The marketplace is being prepared. Join the waitlist for opening-day menus."
-                      : "Know a great home cook?"}
+                      : "Know a great cook?"}
                   </p>
                   <Link
                     href="/cooks#waitlist"

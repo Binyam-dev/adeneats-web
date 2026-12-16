@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "Aden Eats — Home-cooked Habesha food, made by your neighbors";
+  "Aden Eats — Habesha food from local cooks";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -64,7 +64,7 @@ export default function Image() {
               textAlign: "center",
             }}
           >
-            Home-cooked Habesha food, made by your neighbors.
+            Habesha food from local cooks, coming to the DMV.
           </div>
         </div>
         <div style={{ display: "flex", height: 28, width: "100%", background: stripe }} />

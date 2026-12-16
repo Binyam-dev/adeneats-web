@@ -46,7 +46,7 @@ export default function CookStoryScene() {
             >
               <Image
                 src="/images/cooks/portrait.webp"
-                alt="Demonstration portrait representing a prospective Aden Eats home cook"
+                alt="Demonstration portrait representing a prospective Aden Eats cook"
                 fill
                 sizes="(max-width: 1024px) 92vw, 600px"
                 className="object-cover"
