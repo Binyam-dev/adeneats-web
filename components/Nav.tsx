@@ -20,6 +20,15 @@ export default function Nav({ appStoreUrl }: { appStoreUrl?: string }) {
   const reduced = useReducedMotion();
 
   useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  useEffect(() => {
     const update = () => setScrolled(window.scrollY > 24);
     update();
     window.addEventListener("scroll", update, { passive: true });
@@ -53,7 +62,20 @@ export default function Nav({ appStoreUrl }: { appStoreUrl?: string }) {
               onClick={() => setOpen((value) => !value)}
               className="grid h-11 w-11 place-items-center rounded-full border border-injera/20 text-injera lg:hidden"
             >
-              <span aria-hidden="true" className="text-xl">{open ? "×" : "≡"}</span>
+              {/* Blur crossfade so the icon swap never looks like a glitch. */}
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.span
+                  key={open ? "close" : "open"}
+                  aria-hidden="true"
+                  className="col-start-1 row-start-1 text-xl"
+                  initial={reduced ? false : { opacity: 0, filter: "blur(4px)", scale: 0.7 }}
+                  animate={{ opacity: 1, filter: "blur(0px)", scale: 1 }}
+                  exit={reduced ? undefined : { opacity: 0, filter: "blur(4px)", scale: 0.7 }}
+                  transition={{ duration: 0.16 }}
+                >
+                  {open ? "×" : "≡"}
+                </motion.span>
+              </AnimatePresence>
             </button>
           </div>
         </Container>
@@ -61,10 +83,26 @@ export default function Nav({ appStoreUrl }: { appStoreUrl?: string }) {
       <AnimatePresence>
         {open && (
           <motion.div
+            key="mobile-navigation-dim"
+            aria-hidden="true"
+            onClick={() => setOpen(false)}
+            initial={reduced ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={reduced ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 top-[4.8rem] -z-10 bg-black/55 lg:hidden"
+          />
+        )}
+        {open && (
+          <motion.div
+            key="mobile-navigation"
             id="mobile-navigation"
-            initial={reduced ? false : { opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
+            // Grows out of the menu button in the top-right corner.
+            style={{ transformOrigin: "calc(100% - 2.5rem) 0%" }}
+            initial={reduced ? false : { opacity: 0, scale: 0.94, y: -6 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={reduced ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, scale: 0.96, y: -4 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             className="border-t border-injera/10 bg-teff-panel-2 lg:hidden"
           >
             <Container className="grid py-5">
