@@ -36,6 +36,23 @@ export default function Nav({ appStoreUrl }: { appStoreUrl?: string }) {
   }, []);
 
   return (
+    <>
+    {/* Dim layer lives outside the header: its backdrop-blur would otherwise
+        trap this fixed layer inside the header box. */}
+    <AnimatePresence>
+    {open && (
+      <motion.div
+        key="mobile-navigation-dim"
+        aria-hidden="true"
+        onClick={() => setOpen(false)}
+        initial={reduced ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={reduced ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0 }}
+        transition={{ duration: 0.2 }}
+        className="fixed inset-0 z-40 bg-black/55 lg:hidden"
+      />
+    )}
+    </AnimatePresence>
     <div className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color,backdrop-filter] duration-300 ${scrolled || open ? "border-b border-injera/10 bg-[rgb(18_11_8_/_0.9)] shadow-2xl backdrop-blur-xl" : "bg-gradient-to-b from-black/60 to-transparent"}`}>
       <nav aria-label="Primary navigation">
         <Container className="flex min-h-[4.8rem] items-center justify-between gap-5">
@@ -83,18 +100,6 @@ export default function Nav({ appStoreUrl }: { appStoreUrl?: string }) {
       <AnimatePresence>
         {open && (
           <motion.div
-            key="mobile-navigation-dim"
-            aria-hidden="true"
-            onClick={() => setOpen(false)}
-            initial={reduced ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={reduced ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 top-[4.8rem] -z-10 bg-black/55 lg:hidden"
-          />
-        )}
-        {open && (
-          <motion.div
             key="mobile-navigation"
             id="mobile-navigation"
             // Grows out of the menu button in the top-right corner.
@@ -119,5 +124,6 @@ export default function Nav({ appStoreUrl }: { appStoreUrl?: string }) {
         )}
       </AnimatePresence>
     </div>
+    </>
   );
 }
