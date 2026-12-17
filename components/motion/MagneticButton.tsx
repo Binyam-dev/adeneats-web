@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  motion,
+  m,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -74,7 +74,7 @@ export default function MagneticButton({
 
   return (
     <MagnetContext.Provider value={{ x: springX, y: springY, active }}>
-      <motion.span
+      <m.span
         className={`inline-flex ${className}`}
         style={active ? { x: springX, y: springY } : undefined}
         onPointerMove={handleMove}
@@ -82,7 +82,7 @@ export default function MagneticButton({
         onBlur={reset}
       >
         {children}
-      </motion.span>
+      </m.span>
     </MagnetContext.Provider>
   );
 }
@@ -95,8 +95,8 @@ export function MagneticLabel({ children }: { children: ReactNode }) {
   const labelY = useTransform(magnet?.y ?? fallback, (value) => value * 0.5);
   if (!magnet?.active) return <span className="inline-flex items-center">{children}</span>;
   return (
-    <motion.span className="inline-flex items-center" style={{ x: labelX, y: labelY }}>
+    <m.span className="inline-flex items-center" style={{ x: labelX, y: labelY }}>
       {children}
-    </motion.span>
+    </m.span>
   );
 }

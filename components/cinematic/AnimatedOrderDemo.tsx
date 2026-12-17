@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { fulfillmentStatuses, orderSteps } from "@/data/cinematic";
@@ -40,7 +40,7 @@ export default function AnimatedOrderDemo() {
               </div>
               <div className="mt-6 space-y-3">
                 {orderSteps.map((step, index) => (
-                  <motion.div
+                  <m.div
                     key={step.label}
                     initial={reduced ? false : { opacity: 0, y: 15 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -53,18 +53,18 @@ export default function AnimatedOrderDemo() {
                       <span className="text-gold">✓</span>
                     </div>
                     <p className="mt-1 text-xs text-injera-dim">{step.detail}</p>
-                  </motion.div>
+                  </m.div>
                 ))}
               </div>
             </div>
-            <motion.span
+            <m.span
               aria-hidden="true"
               className="absolute -right-7 top-1/2 grid h-16 w-16 place-items-center rounded-full bg-berbere text-2xl text-injera shadow-2xl"
               animate={reduced ? undefined : { x: [0, 14, 0], rotate: [0, 8, 0] }}
               transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
             >
               ↗
-            </motion.span>
+            </m.span>
           </div>
 
           <div>
@@ -76,7 +76,7 @@ export default function AnimatedOrderDemo() {
               <div aria-hidden="true" className="absolute left-[1.15rem] top-5 h-[calc(100%-2.5rem)] w-px bg-teff/20" />
               <ol className="space-y-4">
                 {fulfillmentStatuses.map((status, index) => (
-                  <motion.li
+                  <m.li
                     key={status}
                     initial={reduced ? false : { opacity: 0, x: 20 }}
                     whileInView={{ opacity: 1, x: 0 }}
@@ -86,7 +86,7 @@ export default function AnimatedOrderDemo() {
                   >
                     <span className={`relative z-10 h-9 w-9 rounded-full border-4 border-injera ${index < 2 ? "bg-berbere" : "bg-gold"}`} />
                     <div className="flex-1 border-b border-teff/10 py-4 font-semibold">{status}</div>
-                  </motion.li>
+                  </m.li>
                 ))}
               </ol>
             </div>

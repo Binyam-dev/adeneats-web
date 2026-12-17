@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import {
-  motion,
+  m,
   useMotionValue,
   useReducedMotion,
   useScroll,
@@ -46,7 +46,7 @@ export default function FoodHero3D() {
   }
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       aria-label="An Ethiopian family-style platter with doro wat, shiro, lentils, greens, vegetables, ayib, and injera"
       role="img"
@@ -56,7 +56,7 @@ export default function FoodHero3D() {
       onPointerLeave={reset}
       onPointerCancel={reset}
     >
-      <motion.div
+      <m.div
         className="hero-food-float relative h-full w-full [transform-style:preserve-3d]"
         style={{ rotateX, rotateY }}
       >
@@ -98,8 +98,8 @@ export default function FoodHero3D() {
           />
         </div>
         <SteamEffect className="absolute left-1/2 top-[-4%] h-[30%] w-[42%] -translate-x-1/2 [transform:translateZ(42px)]" />
-      </motion.div>
-      <motion.div
+      </m.div>
+      <m.div
         aria-hidden="true"
         className="hero-spice-chip absolute -left-2 top-[17%] hidden sm:flex"
         animate={reduced ? undefined : { y: [0, -7, 0], rotate: [-3, -1, -3] }}
@@ -107,8 +107,8 @@ export default function FoodHero3D() {
       >
         <span className="h-2 w-2 rounded-full bg-berbere" />
         Berbere
-      </motion.div>
-      <motion.div
+      </m.div>
+      <m.div
         aria-hidden="true"
         className="hero-spice-chip absolute -right-3 bottom-[22%] hidden sm:flex"
         animate={reduced ? undefined : { y: [0, 8, 0], rotate: [3, 1, 3] }}
@@ -116,7 +116,7 @@ export default function FoodHero3D() {
       >
         <span className="h-2 w-2 rounded-full bg-gold" />
         Niter kibbeh
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   );
 }

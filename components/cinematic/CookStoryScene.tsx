@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { m, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { kitchenSteps } from "@/data/cinematic";
 import Container from "@/components/Container";
@@ -40,7 +40,7 @@ export default function CookStoryScene() {
           </div>
 
           <div className="relative min-h-[42rem]">
-            <motion.div
+            <m.div
               style={{ y: photoY }}
               className="absolute inset-x-0 top-0 h-[34rem] overflow-hidden rounded-[2.5rem] border border-injera/10 shadow-[0_40px_120px_rgb(0_0_0_/_0.48)] sm:left-10"
             >
@@ -56,10 +56,10 @@ export default function CookStoryScene() {
                 <p className="font-ethiopic text-xl text-gold">በፍቅር የተዘጋጀ</p>
                 <p className="mt-1 text-sm text-injera-dim">Prepared with care.</p>
               </div>
-            </motion.div>
+            </m.div>
             <ol className="absolute inset-x-0 bottom-0 grid gap-2 sm:left-auto sm:w-[72%]">
               {kitchenSteps.map((step, index) => (
-                <motion.li
+                <m.li
                   key={step}
                   initial={reduced ? false : { opacity: 0, x: 35 }}
                   whileInView={{ opacity: 1, x: 0 }}
@@ -69,7 +69,7 @@ export default function CookStoryScene() {
                 >
                   <span className="font-display text-sm text-gold">0{index + 1}</span>
                   <span className="text-sm font-semibold text-injera">{step}</span>
-                </motion.li>
+                </m.li>
               ))}
             </ol>
           </div>

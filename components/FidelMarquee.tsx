@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 
 const phrases = [
   { fidel: "እንኳን ደህና መጡ", latin: "Welcome" },
@@ -36,7 +36,7 @@ export default function FidelMarquee() {
       aria-label="Words of welcome and togetherness in Amharic"
       className="overflow-hidden border-y border-border bg-teff-panel-2 py-4"
     >
-      <motion.div
+      <m.div
         className="flex w-max"
         animate={reduced ? undefined : { x: ["0%", "-50%"] }}
         transition={
@@ -49,7 +49,7 @@ export default function FidelMarquee() {
         <div aria-hidden="true">
           <PhraseSet />
         </div>
-      </motion.div>
+      </m.div>
     </section>
   );
 }

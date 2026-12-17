@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  motion,
+  m,
   useMotionValue,
   useReducedMotion,
   useScroll,
@@ -54,7 +54,7 @@ export default function Hero({ appStoreUrl }: { appStoreUrl?: string }) {
       onPointerLeave={resetPointer}
       className="relative min-h-[96svh] overflow-hidden bg-teff"
     >
-      <motion.div className="absolute -inset-y-[10%] inset-x-0" style={{ y: imageY }}>
+      <m.div className="absolute -inset-y-[10%] inset-x-0" style={{ y: imageY }}>
         <Image
           src="/images/hero-cinematic-v2.webp"
           alt="An Ethiopian communal feast served on injera in a woven gebeta"
@@ -63,7 +63,7 @@ export default function Hero({ appStoreUrl }: { appStoreUrl?: string }) {
           sizes="100vw"
           className="object-cover object-[68%_center] opacity-45 blur-[1px] scale-105"
         />
-      </motion.div>
+      </m.div>
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_72%_48%,rgb(196_59_30_/_0.13),transparent_29%),linear-gradient(90deg,rgb(15_9_6_/_0.99)_0%,rgb(15_9_6_/_0.94)_42%,rgb(15_9_6_/_0.63)_72%,rgb(15_9_6_/_0.48)_100%)]" />
       <div className="absolute inset-0 bg-[linear-gradient(0deg,var(--color-teff)_0%,transparent_28%,rgb(0_0_0_/_0.18)_100%)]" />
       <div aria-hidden="true" className="hero-grain absolute inset-0 opacity-30" />
@@ -72,7 +72,7 @@ export default function Hero({ appStoreUrl }: { appStoreUrl?: string }) {
 
       <Container className="relative grid min-h-[96svh] items-center gap-10 py-28 lg:grid-cols-[0.92fr_1.08fr]">
         <div className="relative z-20 max-w-[45rem]">
-          <motion.div
+          <m.div
             initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
@@ -82,16 +82,16 @@ export default function Hero({ appStoreUrl }: { appStoreUrl?: string }) {
             <span className="text-xs font-semibold uppercase tracking-[0.24em] text-injera-dim">
               Coming to the DMV
             </span>
-          </motion.div>
+          </m.div>
           <KineticHeadline />
-          <motion.p
+          <m.p
             initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.24 }}
             className="mt-8 max-w-[38rem] text-lg leading-relaxed text-injera-dim sm:text-xl"
           >
             Authentic Ethiopian meals made by talented cooks in your community.
-          </motion.p>
+          </m.p>
           <p className="mt-5 text-base font-semibold uppercase tracking-[0.18em] text-injera-dim">
             Craving{" "}
             <SplitFlapWord
@@ -101,7 +101,7 @@ export default function Hero({ appStoreUrl }: { appStoreUrl?: string }) {
             />
             ?
           </p>
-          <motion.div
+          <m.div
             initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.36 }}
@@ -118,7 +118,7 @@ export default function Hero({ appStoreUrl }: { appStoreUrl?: string }) {
             <Link href="/cooks#waitlist" className="inline-flex min-h-14 items-center rounded-full border border-injera/30 bg-black/10 px-8 font-semibold text-injera backdrop-blur-md transition hover:border-injera/60 hover:bg-injera/10">
               Become a cook
             </Link>
-          </motion.div>
+          </m.div>
         </div>
 
         <div aria-hidden="true" className="relative z-10 hidden min-h-[42rem] lg:block [perspective:1200px]">
@@ -129,7 +129,7 @@ export default function Hero({ appStoreUrl }: { appStoreUrl?: string }) {
           </div>
           <div className="hero-orbit hero-orbit-reverse absolute left-1/2 top-1/2 h-[27rem] w-[27rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-injera/10" />
 
-          <motion.div
+          <m.div
             style={{
               x: plateX,
               y: plateY,
@@ -153,7 +153,7 @@ export default function Hero({ appStoreUrl }: { appStoreUrl?: string }) {
               <path className="steam-wisp steam-wisp-b" d="M66 91C45 61 84 48 66 11" fill="none" />
               <path className="steam-wisp steam-wisp-c" d="M90 91C70 68 109 54 91 28" fill="none" />
             </svg>
-          </motion.div>
+          </m.div>
 
           <div className="hero-spice-chip hero-chip-one absolute left-0 top-[22%] flex">
             <span className="h-2.5 w-2.5 rounded-full bg-berbere" /> Berbere heat
