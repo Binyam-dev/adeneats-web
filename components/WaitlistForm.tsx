@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import MagneticButton, { MagneticLabel } from "./motion/MagneticButton";
 import type {
   WaitlistField,
   WaitlistFieldErrors,
@@ -241,23 +242,27 @@ export default function WaitlistForm({ role }: { role: WaitlistRole }) {
         )}
       </div>
 
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-teal px-7 py-3 font-bold text-injera shadow-[0_6px_24px_rgb(29_158_117_/_0.3)] transition-[transform,background-color,box-shadow] hover:-translate-y-0.5 hover:bg-teal-deep focus-visible:outline-offset-4 disabled:translate-y-0 disabled:cursor-wait disabled:opacity-65 sm:w-auto"
-      >
-        {isSubmitting && (
-          <span
-            aria-hidden="true"
-            className="h-4 w-4 animate-spin rounded-full border-2 border-injera/35 border-t-injera"
-          />
-        )}
-        {isSubmitting
-          ? "Joining…"
-          : role === "cook"
-            ? "Apply to cook"
-            : "Join the waitlist"}
-      </button>
+      <MagneticButton className="mt-5 w-full sm:w-auto">
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-teal px-7 py-3 font-bold text-injera shadow-[0_6px_24px_rgb(29_158_117_/_0.3)] transition-[transform,background-color,box-shadow] hover:-translate-y-0.5 hover:bg-teal-deep focus-visible:outline-offset-4 disabled:translate-y-0 disabled:cursor-wait disabled:opacity-65 sm:w-auto"
+        >
+          {isSubmitting && (
+            <span
+              aria-hidden="true"
+              className="h-4 w-4 animate-spin rounded-full border-2 border-injera/35 border-t-injera"
+            />
+          )}
+          <MagneticLabel>
+            {isSubmitting
+              ? "Joining…"
+              : role === "cook"
+                ? "Apply to cook"
+                : "Join the waitlist"}
+          </MagneticLabel>
+        </button>
+      </MagneticButton>
 
       <p id={`${role}-waitlist-consent`} className="mt-4 text-left text-xs leading-relaxed text-injera-dim">
         By joining, you agree that Aden Eats may email you about our launch

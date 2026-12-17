@@ -13,6 +13,11 @@ import {
 import { useRef, type PointerEvent } from "react";
 import Container from "./Container";
 import KineticHeadline from "./cinematic/KineticHeadline";
+import MagneticButton, { MagneticLabel } from "./motion/MagneticButton";
+import SplitFlapWord from "./motion/SplitFlapWord";
+import { dishes } from "@/data/dishes";
+
+const flapDishes = dishes.map((dish) => dish.name);
 
 export default function Hero({ appStoreUrl }: { appStoreUrl?: string }) {
   void appStoreUrl;
@@ -87,16 +92,29 @@ export default function Hero({ appStoreUrl }: { appStoreUrl?: string }) {
           >
             Authentic Ethiopian meals made by talented cooks in your community.
           </motion.p>
+          <p className="mt-5 text-base font-semibold uppercase tracking-[0.18em] text-injera-dim">
+            Craving{" "}
+            <SplitFlapWord
+              words={flapDishes}
+              srLabel={`dishes like ${flapDishes.slice(0, 3).join(", ")}`}
+              className="split-flap rounded-md bg-injera/10 px-2 py-0.5 text-gold"
+            />
+            ?
+          </p>
           <motion.div
             initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.36 }}
             className="mt-10 flex flex-wrap gap-4"
           >
-            <Link href="#dishes" className="magnetic-cta inline-flex min-h-14 items-center rounded-full bg-gold px-8 font-bold text-teff shadow-[0_18px_55px_rgb(226_169_59_/_0.28)]">
-              Explore meals
-              <span aria-hidden="true" className="ml-3 text-xl">↗</span>
-            </Link>
+            <MagneticButton>
+              <Link href="#dishes" className="magnetic-cta inline-flex min-h-14 items-center rounded-full bg-gold px-8 font-bold text-teff shadow-[0_18px_55px_rgb(226_169_59_/_0.28)]">
+                <MagneticLabel>
+                  Explore meals
+                  <span aria-hidden="true" className="ml-3 text-xl">↗</span>
+                </MagneticLabel>
+              </Link>
+            </MagneticButton>
             <Link href="/cooks#waitlist" className="inline-flex min-h-14 items-center rounded-full border border-injera/30 bg-black/10 px-8 font-semibold text-injera backdrop-blur-md transition hover:border-injera/60 hover:bg-injera/10">
               Become a cook
             </Link>
