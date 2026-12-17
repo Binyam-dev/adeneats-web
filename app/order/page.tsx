@@ -6,6 +6,7 @@ import Container from "@/components/Container";
 import Reveal from "@/components/Reveal";
 import OrderMarketplace from "@/components/OrderMarketplace";
 import { getServerSupabase } from "@/lib/supabase-server";
+import { isUnconfiguredPreview } from "@/lib/order-preview";
 import type { CookListing } from "@/lib/order-types";
 
 export const metadata: Metadata = {
@@ -18,13 +19,14 @@ export const revalidate = 60;
 
 export default async function OrderPage() {
   const appStoreUrl = process.env.APP_STORE_URL;
-  const supabase = getServerSupabase();
-  const { data: cooks, error } = await supabase
-    .from("cook_listings")
-    .select("*, menu_items(*)")
-    .eq("is_published", true)
-    .order("name")
-    .returns<CookListing[]>();
+  const { data: cooks, error } = isUnconfiguredPreview()
+    ? { data: [] as CookListing[], error: null }
+    : await getServerSupabase()
+        .from("cook_listings")
+        .select("*, menu_items(*)")
+        .eq("is_published", true)
+        .order("name")
+        .returns<CookListing[]>();
 
   return (
     <>

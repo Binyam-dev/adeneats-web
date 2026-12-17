@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import Container from "@/components/Container";
 import CookMenu from "@/components/CookMenu";
 import { getServerSupabase } from "@/lib/supabase-server";
+import { isUnconfiguredPreview } from "@/lib/order-preview";
 import type { CookListing } from "@/lib/order-types";
 
 export const revalidate = 60;
@@ -17,6 +18,7 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
+  if (isUnconfiguredPreview()) return { title: "Cook menu" };
   const supabase = getServerSupabase();
   const { data } = await supabase
     .from("cook_listings")
@@ -35,6 +37,7 @@ export default async function CookProfilePage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  if (isUnconfiguredPreview()) notFound();
   const appStoreUrl = process.env.APP_STORE_URL;
   const supabase = getServerSupabase();
   const { data } = await supabase
