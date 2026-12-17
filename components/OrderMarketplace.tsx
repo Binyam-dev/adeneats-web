@@ -6,13 +6,15 @@ import Link from "next/link";
 import type { CookListing } from "@/lib/order-types";
 import { formatPrice } from "@/lib/order-types";
 import { useCart } from "./CartProvider";
+import { useDebouncedValue } from "@/lib/use-debounced-value";
 
 export default function OrderMarketplace({ cooks }: { cooks: CookListing[] }) {
   const [query, setQuery] = useState("");
   const [fastingOnly, setFastingOnly] = useState(false);
+  const debouncedQuery = useDebouncedValue(query, 250);
   const cart = useCart();
   const filtered = useMemo(() => {
-    const needle = query.trim().toLowerCase();
+    const needle = debouncedQuery.trim().toLowerCase();
     return cooks
       .map((cook) => ({
         ...cook,
@@ -27,7 +29,7 @@ export default function OrderMarketplace({ cooks }: { cooks: CookListing[] }) {
         ),
       }))
       .filter((cook) => !needle || cook.menu_items.length > 0);
-  }, [cooks, fastingOnly, query]);
+  }, [cooks, fastingOnly, debouncedQuery]);
 
   return (
     <>
@@ -39,7 +41,7 @@ export default function OrderMarketplace({ cooks }: { cooks: CookListing[] }) {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search cooks, dishes, or cities"
-            className="min-h-12 w-full rounded-2xl border border-border bg-injera/5 pl-12 pr-4 text-injera outline-none placeholder:text-injera-dim/60 focus:border-gold"
+            className="min-h-12 w-full rounded-2xl border border-border bg-injera/5 pl-12 pr-4 text-injera placeholder:text-injera-dim/60 focus:border-gold"
           />
         </label>
         <button
@@ -91,7 +93,7 @@ export default function OrderMarketplace({ cooks }: { cooks: CookListing[] }) {
                       {item.description && <p className="mt-1 text-sm text-injera-dim">{item.description}</p>}
                     </div>
                     <div className="shrink-0 text-right">
-                      <div className="mb-2 text-sm font-semibold text-gold">{formatPrice(item.price_cents)}</div>
+                      <div className="mb-2 text-sm font-semibold tabular-nums text-gold">{formatPrice(item.price_cents)}</div>
                       <button type="button" onClick={() => cart.add(item, cook)} className="min-h-11 rounded-full border border-teal/50 px-4 text-sm font-semibold text-teal-text transition-colors hover:bg-teal hover:text-injera">
                         Add
                       </button>

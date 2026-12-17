@@ -9,6 +9,7 @@ import CookMenu from "@/components/CookMenu";
 import { getServerSupabase } from "@/lib/supabase-server";
 import { isUnconfiguredPreview } from "@/lib/order-preview";
 import type { CookListing } from "@/lib/order-types";
+import { COOK_LISTING_SELECT } from "@/lib/order-columns";
 
 export const revalidate = 60;
 
@@ -42,7 +43,7 @@ export default async function CookProfilePage({
   const supabase = getServerSupabase();
   const { data } = await supabase
     .from("cook_listings")
-    .select("*, menu_items(*)")
+    .select(COOK_LISTING_SELECT)
     .eq("id", id)
     .eq("is_published", true)
     .maybeSingle<CookListing>();

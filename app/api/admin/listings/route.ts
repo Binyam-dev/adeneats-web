@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { authorizeAdmin } from "@/lib/admin-server";
+import { COOK_LISTING_SELECT, ADMIN_LISTING_LIMIT } from "@/lib/order-columns";
 
 function response(body: unknown, status = 200) {
   return NextResponse.json(body, {
@@ -17,8 +18,9 @@ export async function GET(request: Request) {
   if (!auth.ok) return response({ ok: false, message: auth.message }, auth.status);
   const { data, error } = await auth.client
     .from("cook_listings")
-    .select("*, menu_items(*)")
-    .order("created_at", { ascending: false });
+    .select(COOK_LISTING_SELECT)
+    .order("created_at", { ascending: false })
+    .limit(ADMIN_LISTING_LIMIT);
   if (error) {
     console.error("Admin listing read failed", { code: error.code });
     return response({ ok: false, message: "Listings could not be loaded." }, 500);
