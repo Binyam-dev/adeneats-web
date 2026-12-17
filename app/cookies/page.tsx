@@ -8,13 +8,15 @@ export const metadata: Metadata = {
   description: "Which cookies and browser storage adeneats.com uses.",
 };
 
-// DRAFT: accurate as of December 16, 2026. The site loads no analytics,
-// advertising, or social-media scripts, so no cookie consent banner is
-// needed. If you ever add Google Analytics, a Meta pixel, an embedded video,
-// or similar, update this page and add a consent banner first.
+// DRAFT: accurate as of December 17, 2026. The only measurement script is
+// Vercel Speed Insights, which is cookieless and anonymous, so no cookie
+// consent banner is assumed to be needed (confirm with counsel). The site
+// loads no advertising or social-media scripts. If you ever add Google
+// Analytics, a Meta pixel, an embedded video, or similar, update this page
+// and add a consent banner first.
 export default function CookiesPage() {
   return (
-    <LegalPage title="Cookie Policy" updated="December 16, 2026">
+    <LegalPage title="Cookie Policy" updated="December 17, 2026">
       <p>
         This policy covers adeneats.com. It explains the small amount of
         information the site stores in your browser. The {BUSINESS.brand}{" "}
@@ -28,6 +30,12 @@ export default function CookiesPage() {
             <strong>No tracking cookies.</strong> The site does not use
             analytics, advertising, or social-media cookies, and it does not
             load tracking pixels or embedded third-party videos.
+          </li>
+          <li>
+            <strong>Page-speed measurement.</strong> We use Vercel Speed
+            Insights to measure how fast pages load. It sets no cookies and
+            records anonymous performance data such as page speed and device
+            type.
           </li>
           <li>
             <strong>Staff sign-in only.</strong> If an {BUSINESS.brand} staff

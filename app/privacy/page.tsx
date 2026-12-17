@@ -17,7 +17,7 @@ export default function PrivacyPage() {
   );
 
   return (
-    <LegalPage title="Privacy Policy" updated="December 16, 2026">
+    <LegalPage title="Privacy Policy" updated="December 17, 2026">
       <p>
         {BUSINESS.brand} is operated by {BUSINESS.legalName} (&quot;Aden,&quot;
         &quot;we,&quot; &quot;us&quot;), {BUSINESS.entity}. This policy
@@ -43,8 +43,11 @@ export default function PrivacyPage() {
           <li>
             <strong>Technical data:</strong> our hosting provider processes
             information such as IP address and browser type to deliver the
-            site and protect it from abuse. The site does not use analytics
-            or advertising cookies. See our{" "}
+            site and protect it from abuse. We also use Vercel Speed Insights
+            to measure page-load performance, such as page speed and device
+            type. It sets no cookies and does not build a profile of you. The
+            site does not use advertising cookies or tracking pixels. See
+            our{" "}
             <Link href="/cookies">Cookie Policy</Link>.
           </li>
         </ul>
