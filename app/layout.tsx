@@ -18,6 +18,8 @@ const notoSerifEthiopic = Noto_Serif_Ethiopic({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://adeneats.com"),
+  alternates: { canonical: "./" },
+  applicationName: "Aden Eats",
   title: {
     default: "Aden Eats — Habesha food from local cooks",
     template: "%s · Aden Eats",

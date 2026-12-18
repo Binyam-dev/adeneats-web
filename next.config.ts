@@ -5,6 +5,13 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        // One host only: www duplicated every page.
+        source: "/:path*",
+        has: [{ type: "host", value: "www.adeneats.com" }],
+        destination: "https://adeneats.com/:path*",
+        permanent: true,
+      },
+      {
         source: "/order/:path*",
         destination: "/#waitlist",
         permanent: false,

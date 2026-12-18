@@ -13,21 +13,41 @@ import CommunityCTA from "@/components/cinematic/CommunityCTA";
 import RecipeDiscovery from "@/components/cinematic/RecipeDiscovery";
 import StoryInterlude from "@/components/cinematic/StoryInterlude";
 
-const localBusinessJsonLd = {
+// Aden Eats is an online marketplace with no storefront, so it is an Organization and a
+// WebSite, not a LocalBusiness (which needs a street address and opening hours).
+const structuredData = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  name: "Aden Eats",
-  legalName: "Aden Community Ventures LLC",
-  email: "support@adeneats.com",
-  description:
-    "A coming-soon Ethiopian and Eritrean food marketplace connecting local Habesha cooks with customers across the DMV.",
-  url: "https://adeneats.com",
-  areaServed: [
-    { "@type": "AdministrativeArea", name: "Washington, DC" },
-    { "@type": "AdministrativeArea", name: "Maryland" },
-    { "@type": "AdministrativeArea", name: "Virginia" },
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://adeneats.com/#organization",
+      name: "Aden Eats",
+      legalName: "Aden Community Ventures LLC",
+      url: "https://adeneats.com",
+      description:
+        "An Ethiopian and Eritrean food marketplace connecting local Habesha cooks with customers across the DMV.",
+      areaServed: [
+        { "@type": "AdministrativeArea", name: "Washington, DC" },
+        { "@type": "AdministrativeArea", name: "Maryland" },
+        { "@type": "AdministrativeArea", name: "Virginia" },
+      ],
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer support",
+        email: "support@adeneats.com",
+        availableLanguage: ["English", "Amharic"],
+      },
+      sameAs: ["https://instagram.com/adeneatsdmv"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://adeneats.com/#website",
+      url: "https://adeneats.com",
+      name: "Aden Eats",
+      inLanguage: "en",
+      publisher: { "@id": "https://adeneats.com/#organization" },
+    },
   ],
-  sameAs: ["https://instagram.com/adeneatsdmv"],
 };
 
 export default function Home() {
@@ -38,7 +58,7 @@ export default function Home() {
       <ScrollProgress />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <Nav appStoreUrl={appStoreUrl} />
       <main id="main" className="flex-1">

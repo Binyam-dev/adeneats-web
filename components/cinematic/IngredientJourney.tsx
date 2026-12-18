@@ -101,7 +101,7 @@ export default function IngredientJourney() {
                   0{index + 1}
                 </span>
                 <div className="absolute inset-x-0 bottom-0 p-7">
-                  <span className="block font-ethiopic text-3xl text-gold">{ingredient.fidel}</span>
+                  <span lang="am" className="block font-ethiopic text-3xl text-gold">{ingredient.fidel}</span>
                   <h3 className="mt-2 font-display text-4xl text-injera">{ingredient.name}</h3>
                   <p className="mt-3 leading-relaxed text-injera-dim">{ingredient.note}</p>
                   <div className="mt-5 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-injera/45">

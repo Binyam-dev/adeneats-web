@@ -5,7 +5,7 @@ import { BUSINESS } from "@/lib/business";
 
 export const metadata: Metadata = {
   title: "Cookie Policy",
-  description: "Which cookies and browser storage adeneats.com uses.",
+  description: "Which cookies and browser storage adeneats.com uses, why we use them, and how you can control them in your browser.",
 };
 
 // DRAFT: accurate as of December 16, 2026. The site loads no analytics,

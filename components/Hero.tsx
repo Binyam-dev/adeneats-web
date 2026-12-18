@@ -78,7 +78,7 @@ export default function Hero({ appStoreUrl }: { appStoreUrl?: string }) {
             transition={{ duration: 0.7 }}
             className="mb-7 flex items-center gap-4"
           >
-            <span className="font-ethiopic text-xl text-gold">እንኳን ደህና መጡ</span>
+            <span lang="am" className="font-ethiopic text-xl text-gold">እንኳን ደህና መጡ</span>
             <span className="text-xs font-semibold uppercase tracking-[0.24em] text-injera-dim">
               Coming to the DMV
             </span>
@@ -161,7 +161,7 @@ export default function Hero({ appStoreUrl }: { appStoreUrl?: string }) {
           <div className="hero-spice-chip hero-chip-two absolute bottom-[20%] right-0 flex">
             <span className="h-2.5 w-2.5 rounded-full bg-gold" /> Injera warmth
           </div>
-          <div className="hero-spice-chip hero-chip-three absolute right-[2%] top-[17%] flex font-ethiopic normal-case tracking-normal">
+          <div lang="am" className="hero-spice-chip hero-chip-three absolute right-[2%] top-[17%] flex font-ethiopic normal-case tracking-normal">
             እንኳን ደህና መጡ
           </div>
           <p className="absolute bottom-[5%] left-1/2 -translate-x-1/2 whitespace-nowrap text-[0.65rem] font-bold uppercase tracking-[0.32em] text-injera/70">

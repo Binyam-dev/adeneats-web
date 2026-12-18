@@ -6,7 +6,7 @@ import Container from "@/components/Container";
 export const metadata: Metadata = {
   title: "Delete your Aden Eats account",
   description:
-    "How to delete your Aden Eats account and what happens to your data.",
+    "How to delete your Aden Eats account from the app or by email, and what happens to your data and orders afterward.",
 };
 
 const SUPPORT_EMAIL = "support@adeneats.com";
