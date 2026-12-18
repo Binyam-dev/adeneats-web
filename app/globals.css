@@ -13,6 +13,15 @@ html {
   scroll-padding-top: 5rem;
 }
 
+/* Balanced headings avoid one-word last lines; pretty body avoids orphans. */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
 .cinematic-scene {
   isolation: isolate;
 }

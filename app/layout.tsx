@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Work_Sans, Noto_Serif_Ethiopic } from "next/font/google";
 import "./globals.css";
 import MotionProvider from "@/components/MotionProvider";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const workSans = Work_Sans({
   variable: "--font-body",
@@ -19,6 +20,8 @@ const notoSerifEthiopic = Noto_Serif_Ethiopic({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://adeneats.com"),
+  alternates: { canonical: "./" },
+  applicationName: "Aden Eats",
   title: {
     default: "Aden Eats — Habesha food from local cooks",
     template: "%s · Aden Eats",
@@ -60,6 +63,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <MotionProvider>{children}</MotionProvider>
+        <SpeedInsights />
       </body>
     </html>
   );

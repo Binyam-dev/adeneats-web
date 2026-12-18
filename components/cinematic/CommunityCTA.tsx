@@ -9,7 +9,7 @@ export default function CommunityCTA() {
       <div aria-hidden="true" className="hero-grain absolute inset-0 opacity-20" />
       <Container className="relative">
         <div className="mx-auto max-w-4xl text-center">
-          <p className="font-ethiopic text-2xl text-gold">እንብላ</p>
+          <p lang="am" className="font-ethiopic text-2xl text-gold">እንብላ</p>
           <h2 className="mt-6 font-display text-[clamp(3.4rem,8vw,7.5rem)] leading-[0.86] tracking-[-0.045em] text-injera">
             Your next favorite meal may be <em className="text-gold">cooking nearby.</em>
           </h2>

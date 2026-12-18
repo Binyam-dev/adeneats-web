@@ -90,7 +90,7 @@ export default function AdminWorkspace() {
         <p className="mt-4 text-injera-dim">Sign in with an email address listed in the server-side admin allowlist.</p>
         <form onSubmit={sendLink} className="mt-7">
           <label htmlFor="admin-email" className="mb-2 block text-sm font-medium text-injera">Email address</label>
-          <input id="admin-email" type="email" required autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} className="min-h-12 w-full rounded-2xl border border-border bg-injera/5 px-4 text-injera outline-none focus:border-gold" />
+          <input id="admin-email" type="email" required autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} className="min-h-12 w-full rounded-2xl border border-border bg-injera/5 px-4 text-injera focus:border-gold" />
           <button disabled={state === "loading"} className="mt-4 min-h-12 w-full rounded-full bg-teal px-6 font-semibold text-injera disabled:opacity-60">
             {state === "loading" ? "Sending…" : "Email me a sign-in link"}
           </button>
@@ -130,7 +130,7 @@ export default function AdminWorkspace() {
               <ul className="mt-5 divide-y divide-border border-y border-border">
                 {listing.menu_items.map((item) => (
                   <li key={item.id} className="flex items-center justify-between gap-4 py-3 text-sm">
-                    <span className="text-injera">{item.name} <span className="text-injera-dim">· {formatPrice(item.price_cents)}</span></span>
+                    <span className="text-injera">{item.name} <span className="tabular-nums text-injera-dim">· {formatPrice(item.price_cents)}</span></span>
                     <button type="button" onClick={async () => { await adminFetch(session, "/api/admin/listings", { method: "PATCH", body: JSON.stringify({ entity: "menuItem", id: item.id, isAvailable: item.is_available === false }) }); await loadListings(); }} className="min-h-11 text-teal-text">
                       {item.is_available === false ? "Make available" : "Pause"}
                     </button>

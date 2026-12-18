@@ -30,7 +30,7 @@ export default function CulturalStory() {
                 </p>
               </div>
               <div className="mt-10 flex items-center gap-4 border-t border-border pt-6">
-                <span className="font-ethiopic text-3xl text-gold">እንብላ</span>
+                <span lang="am" className="font-ethiopic text-3xl text-gold">እንብላ</span>
                 <span className="text-sm text-injera-dim">
                   Enbela. Let&apos;s eat.
                 </span>
@@ -45,7 +45,7 @@ export default function CulturalStory() {
               >
                 <BunaScene reduced={Boolean(reduced)} />
                 <div className="relative z-10 sm:max-w-[25rem]">
-                  <span className="font-ethiopic text-lg text-gold">ቡና</span>
+                  <span lang="am" className="font-ethiopic text-lg text-gold">ቡና</span>
                   <h3 className="mt-3 font-display text-3xl text-injera">
                     Buna makes time for people.
                   </h3>
@@ -70,7 +70,7 @@ export default function CulturalStory() {
                 />
                 <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(17_11_8_/_0.08),rgb(17_11_8_/_0.94)_86%)]" />
                 <div className="absolute inset-x-7 bottom-7 z-10">
-                  <span className="font-ethiopic text-lg text-teal-text">እንጀራ</span>
+                  <span lang="am" className="font-ethiopic text-lg text-teal-text">እንጀራ</span>
                   <h3 className="mt-3 font-display text-2xl text-injera">
                     Injera holds the table together.
                   </h3>
@@ -95,7 +95,7 @@ export default function CulturalStory() {
                 />
                 <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(17_11_8_/_0.04),rgb(17_11_8_/_0.95)_88%)]" />
                 <div className="absolute inset-x-7 bottom-7 z-10">
-                  <span className="font-ethiopic text-lg text-gold">ጉርሻ</span>
+                  <span lang="am" className="font-ethiopic text-lg text-gold">ጉርሻ</span>
                   <h3 className="mt-3 font-display text-2xl text-injera">
                     Gursha is a gesture of care.
                   </h3>

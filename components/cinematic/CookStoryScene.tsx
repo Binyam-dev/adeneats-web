@@ -53,7 +53,7 @@ export default function CookStoryScene() {
               />
               <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,rgb(20_12_8_/_0.9)_100%)]" />
               <div className="absolute inset-x-7 bottom-7">
-                <p className="font-ethiopic text-xl text-gold">በፍቅር የተዘጋጀ</p>
+                <p lang="am" className="font-ethiopic text-xl text-gold">በፍቅር የተዘጋጀ</p>
                 <p className="mt-1 text-sm text-injera-dim">Prepared with care.</p>
               </div>
             </m.div>

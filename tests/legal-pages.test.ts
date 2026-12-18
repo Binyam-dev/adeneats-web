@@ -65,3 +65,10 @@ test("site copy no longer claims home-cooked or cottage-food meals", () => {
   assert.ok(!/most Aden cooks operate from their home kitchen|cottage food requirements/i.test(cooks));
   assert.ok(cooks.includes("licensed kitchen"));
 });
+
+test("Speed Insights is disclosed in both the privacy and cookie policies", () => {
+  assert.ok(read("app/layout.tsx").includes("<SpeedInsights />"));
+  for (const route of ["privacy", "cookies"]) {
+    assert.ok(read(`app/${route}/page.tsx`).includes("Speed Insights"), `${route} discloses Speed Insights`);
+  }
+});

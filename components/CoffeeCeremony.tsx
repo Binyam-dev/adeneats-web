@@ -58,7 +58,7 @@ export default function CoffeeCeremony() {
                       : "border-border text-injera-dim hover:border-injera/30 hover:text-injera"
                   }`}
                 >
-                  <span className="mr-2 font-ethiopic">{item.fidel}</span>
+                  <span lang="am" className="mr-2 font-ethiopic">{item.fidel}</span>
                   {item.title}
                 </button>
               ))}
@@ -72,7 +72,7 @@ export default function CoffeeCeremony() {
                   exit={reduced ? undefined : { opacity: 0, y: -8 }}
                   transition={{ duration: 0.28 }}
                 >
-                  <p className="font-ethiopic text-xl text-gold">{stage.fidel}</p>
+                  <p lang="am" className="font-ethiopic text-xl text-gold">{stage.fidel}</p>
                   <h3 className="mt-2 font-display text-3xl text-injera">{stage.title}</h3>
                   <p className="mt-3 max-w-[50ch] leading-relaxed text-injera-dim">{stage.body}</p>
                 </m.div>
@@ -115,7 +115,7 @@ function CoffeeStageArt({ stage, reduced }: { stage: number; reduced: boolean })
             exit={{ opacity: 0, y: -8 }}
             className="absolute inset-x-6 bottom-6 flex items-end justify-between"
           >
-            <span className="font-ethiopic text-3xl text-gold">{stages[stage].fidel}</span>
+            <span lang="am" className="font-ethiopic text-3xl text-gold">{stages[stage].fidel}</span>
             <span className="rounded-full border border-injera/25 bg-teff/55 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-injera backdrop-blur-md">
               {stages[stage].title}
             </span>

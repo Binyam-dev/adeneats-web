@@ -13,7 +13,7 @@ export default function CookMenu({ cook }: { cook: CookListing }) {
           <div>
             <div className="flex items-start justify-between gap-4">
               <h3 className="font-display text-2xl text-injera">{item.name}</h3>
-              <span className="shrink-0 font-semibold text-gold">{formatPrice(item.price_cents)}</span>
+              <span className="shrink-0 font-semibold tabular-nums text-gold">{formatPrice(item.price_cents)}</span>
             </div>
             {item.description && <p className="mt-2 text-sm leading-relaxed text-injera-dim">{item.description}</p>}
             {item.fasting_friendly && <span className="mt-3 inline-block rounded-full bg-teal-tint px-3 py-1 text-xs font-semibold uppercase tracking-wider text-teal-text">Fasting friendly</span>}

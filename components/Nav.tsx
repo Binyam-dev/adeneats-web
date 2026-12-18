@@ -57,7 +57,7 @@ export default function Nav({ appStoreUrl }: { appStoreUrl?: string }) {
       <nav aria-label="Primary navigation">
         <Container className="flex min-h-[4.8rem] items-center justify-between gap-5">
           <Link href="/" className="group inline-flex min-h-11 items-center gap-3 font-display text-2xl font-semibold tracking-tight text-injera">
-            <span className="grid h-9 w-9 place-items-center rounded-full border border-gold/45 font-ethiopic text-sm text-gold transition-transform group-hover:rotate-[-8deg]">አ</span>
+            <span lang="am" className="grid h-9 w-9 place-items-center rounded-full border border-gold/45 font-ethiopic text-sm text-gold transition-transform group-hover:rotate-[-8deg]">አ</span>
             <span>Aden <em className="not-italic text-gold">Eats</em></span>
           </Link>
           <div className="hidden items-center gap-1 lg:flex">

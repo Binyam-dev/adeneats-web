@@ -1,0 +1,17 @@
+# Aden Eats
+
+> Aden Eats is a coming-soon marketplace for Ethiopian and Eritrean (Habesha) food made by local cooks in the Washington DC, Maryland and Virginia area. The site is a pre-launch waitlist. Meals, prices and ordering are not live yet.
+
+## Pages
+- [Home](https://adeneats.com): what Aden Eats is, the planned ordering experience (a labeled demo), and the launch waitlist
+- [Cook with Aden](https://adeneats.com/cooks): how cooks earn, what they keep, and how to apply
+- [Privacy Policy](https://adeneats.com/privacy)
+- [Terms of Service](https://adeneats.com/terms)
+- [Refund and Cancellation Policy](https://adeneats.com/refunds)
+- [Cookie Policy](https://adeneats.com/cookies)
+- [Delete your account](https://adeneats.com/delete-account)
+
+## Facts
+- Operated by Aden Community Ventures LLC
+- Contact: support@adeneats.com
+- The cook shown on the homepage is demonstration content, not an active cook.

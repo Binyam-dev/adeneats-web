@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { fetchWithTimeout } from "./fetch-timeout";
 
 /**
  * Server-side read client for Server Components — unlike getSupabase() in
@@ -15,5 +16,7 @@ export function getServerSupabase() {
     );
   }
 
-  return createClient(supabaseUrl, supabaseAnonKey);
+  return createClient(supabaseUrl, supabaseAnonKey, {
+    global: { fetch: fetchWithTimeout() },
+  });
 }

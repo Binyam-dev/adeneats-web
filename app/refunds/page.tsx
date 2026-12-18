@@ -5,7 +5,7 @@ import { BUSINESS } from "@/lib/business";
 
 export const metadata: Metadata = {
   title: "Refund and Cancellation Policy",
-  description: "How cancellations and refunds work for Aden Eats orders.",
+  description: "How cancellations and refunds work for Aden Eats orders: what happens before and after a cook accepts, automatic full refunds, and how refunds are paid.",
 };
 
 // DRAFT: matches the app code as of December 16, 2026
