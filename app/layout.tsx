@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Work_Sans, Noto_Serif_Ethiopic } from "next/font/google";
 import "./globals.css";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const workSans = Work_Sans({
   variable: "--font-body",
@@ -61,6 +62,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         {children}
+        <SpeedInsights />
       </body>
     </html>
   );
