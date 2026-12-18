@@ -60,6 +60,7 @@ export default function Hero({ appStoreUrl }: { appStoreUrl?: string }) {
           alt="An Ethiopian communal feast served on injera in a woven gebeta"
           fill
           priority
+          fetchPriority="high"
           sizes="100vw"
           className="object-cover object-[68%_center] opacity-45 blur-[1px] scale-105"
         />

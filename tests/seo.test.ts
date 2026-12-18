@@ -58,3 +58,15 @@ test("clickjacking and framing are blocked by headers", () => {
   assert.ok(vercel.includes("X-Frame-Options"));
   assert.ok(vercel.includes("frame-ancestors 'none'"));
 });
+
+test("light sections use the dark berbere ink, which meets 4.5:1 on cream", () => {
+  assert.ok(read("app/tokens.css").includes("--color-berbere-ink: #a8321a"));
+  const heading = read("components/cinematic/SceneHeading.tsx");
+  assert.ok(heading.includes('light ? "text-berbere-ink"'));
+  assert.ok(!heading.includes("/35"), "no 35% opacity numerals");
+  assert.ok(!read("components/cinematic/AnimatedOrderDemo.tsx").includes("berbere-text"));
+});
+
+test("the hero image is high priority", () => {
+  assert.ok(read("components/Hero.tsx").includes('fetchPriority="high"'));
+});

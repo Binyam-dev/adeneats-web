@@ -17,6 +17,7 @@
   --color-teal-deep: #7d2d1b;
   --color-teal-text: #ca765e;   /* clay, lightened for 4.5:1 on teff and teff-panel — use for small/body text instead of --color-teal */
   --color-berbere: #c03a1d;     /* berbere red-orange — spice/heat accent, dish photo treatments */
+  --color-berbere-ink: #a8321a;  /* berbere, darkened for 4.5:1 (5.7:1) on injera cream — use for text on light sections */
   --color-berbere-text: #d3705b; /* berbere, lightened for 4.5:1 on teff and teff-panel — use for small/body text instead of --color-berbere */
   --color-error: #ff8f73;        /* accessible error text on teff surfaces */
   --color-gold: #e2a93b;        /* niter kibbeh gold — tibeb pattern, fidel accents, cook CTA */
