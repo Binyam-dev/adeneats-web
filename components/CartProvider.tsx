@@ -146,7 +146,7 @@ export default function CartProvider({ children }: { children: React.ReactNode }
                           <h3 className="font-display text-lg text-injera">{line.item.name}</h3>
                           <p className="text-xs text-injera-dim">From {line.cook.name}</p>
                         </div>
-                        <span className="text-sm font-semibold text-gold">
+                        <span className="text-sm font-semibold tabular-nums text-gold">
                           {formatPrice(line.item.price_cents * line.quantity)}
                         </span>
                       </div>
@@ -162,7 +162,7 @@ export default function CartProvider({ children }: { children: React.ReactNode }
               <div className="border-t border-border p-6">
                 <div className="mb-4 flex items-center justify-between">
                   <span className="text-injera-dim">Estimated total</span>
-                  <strong className="font-display text-2xl text-injera">{formatPrice(total)}</strong>
+                  <strong className="font-display text-2xl tabular-nums text-injera">{formatPrice(total)}</strong>
                 </div>
                 <p className="mb-4 text-xs leading-relaxed text-injera-dim">
                   This basket is a preview. Payment and pickup confirmation happen in the Aden Eats app.

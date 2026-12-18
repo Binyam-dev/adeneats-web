@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import TiltCard from "./TiltCard";
+import { formatPrice } from "@/lib/order-types";
 
 type MenuItem = {
   id: string;
@@ -14,10 +15,6 @@ type MenuItem = {
 // Slight, deterministic per-card rotation so the corkboard reads as
 // hand-placed rather than randomly jittered on every render/hydration.
 const ROTATIONS = [-1.4, 1.1, -0.6, 1.6, -1.1, 0.9];
-
-function formatPrice(cents: number): string {
-  return `$${(cents / 100).toFixed(2)}`;
-}
 
 export default function CookCard({
   index,
@@ -90,7 +87,7 @@ export default function CookCard({
                     <span className="font-display italic text-teff">
                       {item.name}
                     </span>
-                    <span className="whitespace-nowrap text-[0.9rem] text-berbere-deep">
+                    <span className="whitespace-nowrap text-[0.9rem] tabular-nums text-berbere-deep">
                       {formatPrice(item.price_cents)}
                     </span>
                   </div>

@@ -8,6 +8,7 @@ import OrderMarketplace from "@/components/OrderMarketplace";
 import { getServerSupabase } from "@/lib/supabase-server";
 import { isUnconfiguredPreview } from "@/lib/order-preview";
 import type { CookListing } from "@/lib/order-types";
+import { COOK_LISTING_SELECT, PUBLIC_LISTING_LIMIT } from "@/lib/order-columns";
 
 export const metadata: Metadata = {
   title: "Order",
@@ -23,9 +24,10 @@ export default async function OrderPage() {
     ? { data: [] as CookListing[], error: null }
     : await getServerSupabase()
         .from("cook_listings")
-        .select("*, menu_items(*)")
+        .select(COOK_LISTING_SELECT)
         .eq("is_published", true)
         .order("name")
+        .limit(PUBLIC_LISTING_LIMIT)
         .returns<CookListing[]>();
 
   return (
