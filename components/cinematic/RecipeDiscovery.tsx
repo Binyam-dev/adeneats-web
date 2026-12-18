@@ -289,7 +289,7 @@ export default function RecipeDiscovery() {
           <p className="text-[0.62rem] font-bold uppercase tracking-[0.24em] text-gold">08 · From ingredient to table</p>
           <p className="mt-1 hidden text-xs text-injera/45 sm:block">Scroll slowly. The center is the tasting stage.</p>
         </div>
-        <p className="font-ethiopic text-xl text-injera/55">እንብላ</p>
+        <p lang="am" className="font-ethiopic text-xl text-injera/55">እንብላ</p>
       </header>
 
       <div className={reduced ? "mx-auto grid max-w-[88rem] gap-24 px-5 sm:px-8" : "relative h-full"}>
@@ -319,7 +319,7 @@ export default function RecipeDiscovery() {
               <h2 className="mt-2 font-display text-[clamp(2.7rem,5vw,5.4rem)] leading-[0.88] text-injera">
                 {dish.name}
               </h2>
-              <p className="mt-2 font-ethiopic text-2xl text-gold/75">{dish.fidel}</p>
+              <p lang="am" className="mt-2 font-ethiopic text-2xl text-gold/75">{dish.fidel}</p>
               <p className="mt-4 text-sm leading-relaxed text-injera/70 sm:text-base">{dish.cookNote}</p>
               <p className="mt-3 text-sm italic leading-relaxed text-injera/50">
                 <span className="not-italic font-semibold text-injera/80">{dish.cookFirstName}&apos;s table:</span>{" "}

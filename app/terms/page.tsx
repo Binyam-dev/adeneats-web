@@ -5,7 +5,7 @@ import { BUSINESS } from "@/lib/business";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
-  description: "The terms that govern use of Aden Eats.",
+  description: "The terms of service for using Aden Eats: who can use it, orders and fees, food safety, cooks, acceptable use, and how disputes are handled.",
 };
 
 // DRAFT: have a lawyer review before launch. Fees and refund rules below

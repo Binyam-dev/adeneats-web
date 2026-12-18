@@ -48,7 +48,7 @@ export default function DishCard({
               <h3 className="text-display-md font-display text-injera">
                 {dish.name}
               </h3>
-              <span className="font-ethiopic text-base text-gold">
+              <span lang="am" className="font-ethiopic text-base text-gold">
                 {dish.fidel}
               </span>
             </div>

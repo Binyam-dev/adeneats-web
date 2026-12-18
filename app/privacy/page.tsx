@@ -5,7 +5,7 @@ import { BUSINESS } from "@/lib/business";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How Aden Eats collects, uses, shares, and protects your information.",
+  description: "How Aden Eats collects, uses, shares, and protects your information, and the choices and rights you have over your data.",
 };
 
 // DRAFT: written from what the website and app code actually do as of
