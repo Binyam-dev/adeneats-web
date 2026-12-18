@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import Container from "./Container";
 
 const links = [
@@ -41,7 +41,7 @@ export default function Nav({ appStoreUrl }: { appStoreUrl?: string }) {
         trap this fixed layer inside the header box. */}
     <AnimatePresence>
     {open && (
-      <motion.div
+      <m.div
         key="mobile-navigation-dim"
         aria-hidden="true"
         onClick={() => setOpen(false)}
@@ -81,7 +81,7 @@ export default function Nav({ appStoreUrl }: { appStoreUrl?: string }) {
             >
               {/* Blur crossfade so the icon swap never looks like a glitch. */}
               <AnimatePresence mode="popLayout" initial={false}>
-                <motion.span
+                <m.span
                   key={open ? "close" : "open"}
                   aria-hidden="true"
                   className="col-start-1 row-start-1 text-xl"
@@ -91,7 +91,7 @@ export default function Nav({ appStoreUrl }: { appStoreUrl?: string }) {
                   transition={{ duration: 0.16 }}
                 >
                   {open ? "×" : "≡"}
-                </motion.span>
+                </m.span>
               </AnimatePresence>
             </button>
           </div>
@@ -99,7 +99,7 @@ export default function Nav({ appStoreUrl }: { appStoreUrl?: string }) {
       </nav>
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             key="mobile-navigation"
             id="mobile-navigation"
             // Grows out of the menu button in the top-right corner.
@@ -120,7 +120,7 @@ export default function Nav({ appStoreUrl }: { appStoreUrl?: string }) {
                 Join the waitlist
               </Link>
             </Container>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

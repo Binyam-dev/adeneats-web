@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import Link from "next/link";
 import type { CartLine, CookListing, MenuItem } from "@/lib/order-types";
 import { formatPrice } from "@/lib/order-types";
@@ -100,7 +100,7 @@ export default function CartProvider({ children }: { children: React.ReactNode }
       <AnimatePresence>
         {isOpen && (
           <>
-            <motion.button
+            <m.button
               type="button"
               aria-label="Close cart"
               className="fixed inset-0 z-[60] cursor-default bg-black/55 backdrop-blur-sm"
@@ -109,7 +109,7 @@ export default function CartProvider({ children }: { children: React.ReactNode }
               exit={{ opacity: 0 }}
               onClick={() => setIsOpen(false)}
             />
-            <motion.aside
+            <m.aside
               role="dialog"
               aria-modal="true"
               aria-labelledby="cart-title"
@@ -171,7 +171,7 @@ export default function CartProvider({ children }: { children: React.ReactNode }
                   Get ordering updates
                 </Link>
               </div>
-            </motion.aside>
+            </m.aside>
           </>
         )}
       </AnimatePresence>

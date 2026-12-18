@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { m, useReducedMotion, type Variants } from "framer-motion";
 
 /**
  * Scroll-triggered entrance, once per section. A short top-to-bottom wipe
@@ -34,7 +34,7 @@ export default function Reveal({
   }
 
   return (
-    <motion.div
+    <m.div
       className={className}
       variants={wipe}
       initial="hidden"
@@ -43,6 +43,6 @@ export default function Reveal({
       transition={{ duration: 0.38, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

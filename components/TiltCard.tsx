@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { m, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 
 const SPRING = { stiffness: 220, damping: 24, mass: 0.65 };
 
@@ -41,7 +41,7 @@ export default function TiltCard({
 
   return (
     <div className="[perspective:1000px]">
-      <motion.div
+      <m.div
         className={className}
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
         onPointerMove={handlePointerMove}
@@ -49,7 +49,7 @@ export default function TiltCard({
         onPointerCancel={reset}
       >
         {children}
-      </motion.div>
+      </m.div>
     </div>
   );
 }

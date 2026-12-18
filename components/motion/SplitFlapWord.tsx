@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
 import { splitFlapSequence } from "@/lib/motion";
 
@@ -51,7 +51,7 @@ export default function SplitFlapWord({
         className="col-start-1 row-start-1 whitespace-nowrap [perspective:600px]"
       >
         <AnimatePresence mode="popLayout" initial={false}>
-          <motion.span
+          <m.span
             key={`${word}-${step}`}
             className="split-flap-face inline-block [transform-origin:50%_50%] [backface-visibility:hidden]"
             initial={reduced ? false : { rotateX: -90, opacity: 0 }}
@@ -60,7 +60,7 @@ export default function SplitFlapWord({
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           >
             {word}
-          </motion.span>
+          </m.span>
         </AnimatePresence>
       </span>
     </span>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Container from "./Container";
 
@@ -65,7 +65,7 @@ export default function CoffeeCeremony() {
             </div>
             <div id="coffee-stage-panel" role="tabpanel" className="mt-8 min-h-36">
               <AnimatePresence mode="wait">
-                <motion.div
+                <m.div
                   key={stage.id}
                   initial={reduced ? false : { opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -75,7 +75,7 @@ export default function CoffeeCeremony() {
                   <p lang="am" className="font-ethiopic text-xl text-gold">{stage.fidel}</p>
                   <h3 className="mt-2 font-display text-3xl text-injera">{stage.title}</h3>
                   <p className="mt-3 max-w-[50ch] leading-relaxed text-injera-dim">{stage.body}</p>
-                </motion.div>
+                </m.div>
               </AnimatePresence>
             </div>
           </div>
@@ -88,13 +88,13 @@ export default function CoffeeCeremony() {
 
 function CoffeeStageArt({ stage, reduced }: { stage: number; reduced: boolean }) {
   return (
-    <motion.div
+    <m.div
       aria-hidden="true"
       className="group relative mx-auto aspect-[3/4] w-full max-w-[31rem] [perspective:1100px]"
       whileHover={reduced ? undefined : { rotateY: -2.5, rotateX: 1.5, scale: 1.015 }}
       transition={{ duration: 0.45 }}
     >
-      <motion.div
+      <m.div
         className="absolute inset-0 overflow-hidden rounded-[2.2rem] border border-gold/20 shadow-[0_38px_100px_rgb(0_0_0_/_0.48)]"
         animate={reduced ? undefined : { y: [0, -6, 0] }}
         transition={{ duration: 7, ease: "easeInOut", repeat: Infinity }}
@@ -108,7 +108,7 @@ function CoffeeStageArt({ stage, reduced }: { stage: number; reduced: boolean })
         />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_48%,rgb(18_11_8_/_0.88)_100%)]" />
         <AnimatePresence mode="wait">
-          <motion.div
+          <m.div
             key={stage}
             initial={reduced ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -119,10 +119,10 @@ function CoffeeStageArt({ stage, reduced }: { stage: number; reduced: boolean })
             <span className="rounded-full border border-injera/25 bg-teff/55 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-injera backdrop-blur-md">
               {stages[stage].title}
             </span>
-          </motion.div>
+          </m.div>
         </AnimatePresence>
-      </motion.div>
+      </m.div>
       <div className="absolute -inset-5 -z-10 rounded-[2.8rem] bg-[radial-gradient(circle_at_60%_40%,rgb(226_169_59_/_0.2),transparent_68%)] blur-2xl" />
-    </motion.div>
+    </m.div>
   );
 }

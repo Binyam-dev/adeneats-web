@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import Container from "@/components/Container";
@@ -20,7 +20,7 @@ export default function HumanPayoffScene() {
           body="A local cook earns from what she loves doing. A customer enjoys authentic food made with care. Aden Eats brings them together."
         />
         <div className="relative mt-16 grid gap-6 lg:grid-cols-2">
-          <motion.article
+          <m.article
             initial={reduced ? false : { opacity: 0, x: -30, rotateY: -5 }}
             whileInView={{ opacity: 1, x: 0, rotateY: 0 }}
             viewport={{ once: true, amount: 0.3 }}
@@ -38,7 +38,7 @@ export default function HumanPayoffScene() {
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">Cook’s kitchen · demonstration</p>
             <h3 className="mt-5 font-display text-4xl text-injera">Cook what you love.</h3>
             <p className="mt-3 max-w-md text-injera-dim">Earn from your talent. Build within your community.</p>
-            <motion.div
+            <m.div
               className="mt-10 rounded-2xl border border-injera/10 bg-teff-panel-2 p-5 shadow-2xl"
               animate={reduced ? undefined : { y: [0, -5, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
@@ -51,13 +51,13 @@ export default function HumanPayoffScene() {
                 <strong className="font-display text-3xl text-gold">$32.50</strong>
               </div>
               <p className="mt-3 text-xs text-injera-dim">Example payout display only—not a live transaction or earnings promise.</p>
-            </motion.div>
+            </m.div>
             <Link href="/cooks#waitlist" className="mt-8 inline-flex min-h-12 items-center rounded-full bg-gold px-6 font-bold text-teff">
               Join the cook waitlist
             </Link>
-          </motion.article>
+          </m.article>
 
-          <motion.article
+          <m.article
             initial={reduced ? false : { opacity: 0, x: 30, rotateY: 5 }}
             whileInView={{ opacity: 1, x: 0, rotateY: 0 }}
             viewport={{ once: true, amount: 0.3 }}
@@ -78,7 +78,7 @@ export default function HumanPayoffScene() {
             <p className="mt-4 max-w-md text-injera-dim">Steam rises. Injera is torn. The first bite becomes a thank-you sent back to the cook.</p>
             <div className="mt-10 flex flex-wrap gap-3">
               {["Container opens", "Steam rises", "The table gathers", "Thank you, Almaz"].map((item, index) => (
-                <motion.span
+                <m.span
                   key={item}
                   initial={reduced ? false : { opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
@@ -87,13 +87,13 @@ export default function HumanPayoffScene() {
                   className="rounded-full border border-injera/15 bg-injera/[0.07] px-4 py-2 text-sm text-injera"
                 >
                   {item}
-                </motion.span>
+                </m.span>
               ))}
             </div>
             <Link href="/#waitlist" className="mt-8 inline-flex min-h-12 items-center rounded-full border border-injera/30 px-6 font-bold text-injera">
               Be first at the table
             </Link>
-          </motion.article>
+          </m.article>
         </div>
       </Container>
     </section>

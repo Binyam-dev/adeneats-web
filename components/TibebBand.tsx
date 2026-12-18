@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 
 type TibebBandProps = {
   /** The load-in sweep only makes sense once per page — the nav instance
@@ -31,7 +31,7 @@ export default function TibebBand({
       aria-hidden="true"
       className={`h-8 w-full overflow-hidden bg-teal sm:h-10 ${className}`}
     >
-      <motion.div
+      <m.div
         className="h-full w-full"
         style={{ transformOrigin: "left center" }}
         initial={animateOnMount && !prefersReducedMotion ? { scaleX: 0 } : false}
@@ -67,7 +67,7 @@ export default function TibebBand({
           </defs>
           <rect width="100%" height="100%" fill="url(#tibeb-tile)" />
         </svg>
-      </motion.div>
+      </m.div>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Container from "./Container";
 
@@ -38,7 +38,7 @@ export default function CulturalStory() {
             </div>
 
             <div className="grid gap-6 sm:grid-cols-2">
-              <motion.article
+              <m.article
                 whileHover={reduced ? undefined : { y: -5, rotateX: 1.5, rotateY: -1.5 }}
                 transition={{ duration: 0.3, ease: EASE }}
                 className="culture-card culture-card-buna relative min-h-[21rem] overflow-hidden rounded-[var(--radius-panel)] border border-berbere/25 p-7 [transform-style:preserve-3d] sm:col-span-2 sm:p-9"
@@ -54,9 +54,9 @@ export default function CulturalStory() {
                     The ceremony turns an ordinary visit into time together.
                   </p>
                 </div>
-              </motion.article>
+              </m.article>
 
-              <motion.article
+              <m.article
                 whileHover={reduced ? undefined : { y: -5, rotateX: -1.5, rotateY: 1.5 }}
                 transition={{ duration: 0.3, ease: EASE }}
                 className="culture-card group relative min-h-[25rem] overflow-hidden rounded-[var(--radius-panel)] border border-teal/25 bg-teal-tint p-7"
@@ -79,9 +79,9 @@ export default function CulturalStory() {
                     and the heart of the meal.
                   </p>
                 </div>
-              </motion.article>
+              </m.article>
 
-              <motion.article
+              <m.article
                 whileHover={reduced ? undefined : { y: -5, rotateX: 1.5, rotateY: 1.5 }}
                 transition={{ duration: 0.3, ease: EASE }}
                 className="culture-card group relative min-h-[25rem] overflow-hidden rounded-[var(--radius-panel)] border border-gold/25 bg-gold-tint p-7"
@@ -104,7 +104,7 @@ export default function CulturalStory() {
                     respect, and playful connection.
                   </p>
                 </div>
-              </motion.article>
+              </m.article>
             </div>
         </div>
       </Container>
@@ -114,7 +114,7 @@ export default function CulturalStory() {
 
 function BunaScene({ reduced }: { reduced: boolean }) {
   return (
-    <motion.div
+    <m.div
       aria-hidden="true"
       className="absolute inset-0"
       animate={reduced ? undefined : { scale: [1, 1.025, 1] }}
@@ -122,6 +122,6 @@ function BunaScene({ reduced }: { reduced: boolean }) {
     >
       <Image src="/images/buna-ceremony-v2.webp" alt="" fill sizes="(max-width: 1024px) 92vw, 680px" className="object-cover object-center" />
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(20_12_8_/_0.95)_0%,rgb(20_12_8_/_0.72)_52%,rgb(20_12_8_/_0.18)_100%)]" />
-    </motion.div>
+    </m.div>
   );
 }
