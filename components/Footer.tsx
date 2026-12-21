@@ -3,6 +3,7 @@ import Container from "./Container";
 import { BUSINESS } from "@/lib/business";
 
 const legalLinks = [
+  ["/support", "Support"],
   ["/privacy", "Privacy"],
   ["/terms", "Terms"],
   ["/refunds", "Refunds"],
