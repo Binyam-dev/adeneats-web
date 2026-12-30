@@ -7,6 +7,7 @@ import Reveal from "@/components/Reveal";
 import TibebBand from "@/components/TibebBand";
 import WaitlistForm from "@/components/WaitlistForm";
 import StepIcon, { type StepIconName } from "@/components/StepIcon";
+import { readStoreLinks } from "@/lib/stores";
 
 export const metadata: Metadata = {
   title: "Cook with Aden",
@@ -223,7 +224,9 @@ export default function CooksPage() {
               <p className="mx-auto mt-4 max-w-[52ch] text-injera-dim">
                 The Aden Eats app is where approved cooks set menus, prices,
                 and pickup or delivery, and where customers place orders.
-                Coming soon to the App Store.
+                {readStoreLinks()
+                  ? "Available on the App Store and Google Play."
+                  : "Coming soon to the App Store."}
               </p>
               <Link
                 href="#waitlist"

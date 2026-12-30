@@ -1,3 +1,4 @@
+import { readStoreLinks } from "@/lib/stores";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -39,7 +40,7 @@ export default async function CookProfilePage({
 }) {
   const { id } = await params;
   if (isUnconfiguredPreview()) notFound();
-  const appStoreUrl = process.env.APP_STORE_URL;
+  const storeLinks = readStoreLinks();
   const supabase = getServerSupabase();
   const { data } = await supabase
     .from("cook_listings")
@@ -56,7 +57,7 @@ export default async function CookProfilePage({
 
   return (
     <>
-      <Nav appStoreUrl={appStoreUrl} />
+      <Nav storeLinks={storeLinks} />
       <main id="main" className="flex-1">
         <section className="relative overflow-hidden border-b border-border py-16 sm:py-24">
           <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_75%_30%,rgb(29_158_117_/_0.18),transparent_45%)]" />

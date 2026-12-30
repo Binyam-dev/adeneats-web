@@ -1,3 +1,4 @@
+import { readStoreLinks } from "@/lib/stores";
 import type { Metadata } from "next";
 import { Work_Sans, Noto_Serif_Ethiopic } from "next/font/google";
 import "./globals.css";
@@ -18,32 +19,42 @@ const notoSerifEthiopic = Noto_Serif_Ethiopic({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://adeneats.com"),
-  alternates: { canonical: "./" },
-  applicationName: "Aden Eats",
-  title: {
-    default: "Aden Eats — Habesha food from local cooks",
-    template: "%s · Aden Eats",
-  },
-  description:
-    "Aden Eats is bringing Ethiopian and Eritrean food from local Habesha cooks to the DMV. Join the launch waitlist.",
-  openGraph: {
-    type: "website",
-    siteName: "Aden Eats",
-    locale: "en_US",
-    url: "https://adeneats.com",
-    title: "Aden Eats — Habesha food from local cooks",
-    description:
-      "Habesha food from local cooks is coming to the DMV. Meet Aden Eats and join the launch waitlist.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Aden Eats — Habesha food from local cooks",
-    description:
-      "Habesha food from local cooks is coming to the DMV. Meet Aden Eats and join the launch waitlist.",
-  },
-};
+const waitlistDescription =
+  "Aden Eats is bringing Ethiopian and Eritrean food from local Habesha cooks to the DMV. Join the launch waitlist.";
+const launchDescription =
+  "Order Ethiopian and Eritrean food from local Habesha cooks in DC, Maryland, and Virginia. Get the Aden Eats app on iPhone and Android.";
+const waitlistShare =
+  "Habesha food from local cooks is coming to the DMV. Meet Aden Eats and join the launch waitlist.";
+const launchShare =
+  "Habesha food from local cooks, now in the DMV. Get the Aden Eats app on iPhone and Android.";
+
+export function generateMetadata(): Metadata {
+  const live = readStoreLinks() !== null;
+  const shareDescription = live ? launchShare : waitlistShare;
+  return {
+    metadataBase: new URL("https://adeneats.com"),
+    alternates: { canonical: "./" },
+    applicationName: "Aden Eats",
+    title: {
+      default: "Aden Eats — Habesha food from local cooks",
+      template: "%s · Aden Eats",
+    },
+    description: live ? launchDescription : waitlistDescription,
+    openGraph: {
+      type: "website",
+      siteName: "Aden Eats",
+      locale: "en_US",
+      url: "https://adeneats.com",
+      title: "Aden Eats — Habesha food from local cooks",
+      description: shareDescription,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Aden Eats — Habesha food from local cooks",
+      description: shareDescription,
+    },
+  };
+}
 
 export default function RootLayout({
   children,

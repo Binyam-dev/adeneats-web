@@ -1,3 +1,4 @@
+import { readStoreLinks } from "@/lib/stores";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Container from "@/components/Container";
@@ -20,7 +21,7 @@ export default function LegalPage({
 }) {
   return (
     <>
-      <Nav appStoreUrl={process.env.APP_STORE_URL} />
+      <Nav storeLinks={readStoreLinks()} />
       <main id="main" className="flex-1 py-20">
         <Container className="max-w-[72ch]">
           <h1 className="text-display-lg font-display text-injera">{title}</h1>

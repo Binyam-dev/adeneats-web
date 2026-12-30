@@ -1,3 +1,4 @@
+import { readStoreLinks } from "@/lib/stores";
 import { ImageResponse } from "next/og";
 
 export const alt =
@@ -64,7 +65,9 @@ export default function Image() {
               textAlign: "center",
             }}
           >
-            Habesha food from local cooks, coming to the DMV.
+            {readStoreLinks()
+              ? "Habesha food from local cooks, now in the DMV."
+              : "Habesha food from local cooks, coming to the DMV."}
           </div>
         </div>
         <div style={{ display: "flex", height: 28, width: "100%", background: stripe }} />

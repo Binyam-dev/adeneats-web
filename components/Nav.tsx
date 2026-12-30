@@ -4,17 +4,23 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import Container from "./Container";
+import type { StoreLinks } from "@/lib/stores";
 
-const links = [
-  ["/#ingredients", "Ingredients"],
-  ["/#cook-story", "The cooks"],
-  ["/#journey", "How it will work"],
-  ["/#dishes", "Meals"],
-  ["/#culture", "Culture"],
-] as const;
+function navLinks(live: boolean) {
+  return [
+    ["/#ingredients", "Ingredients"],
+    ["/#cook-story", "The cooks"],
+    ["/#journey", live ? "How it works" : "How it will work"],
+    ["/#dishes", "Meals"],
+    ["/#culture", "Culture"],
+  ] as const;
+}
 
-export default function Nav({ appStoreUrl }: { appStoreUrl?: string }) {
-  void appStoreUrl;
+export default function Nav({ storeLinks }: { storeLinks?: StoreLinks | null }) {
+  const live = Boolean(storeLinks);
+  const links = navLinks(live);
+  const ctaHref = live ? "/#get-app" : "/#waitlist";
+  const ctaLabel = live ? "Get the app" : "Join the waitlist";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const reduced = useReducedMotion();
@@ -68,8 +74,8 @@ export default function Nav({ appStoreUrl }: { appStoreUrl?: string }) {
             ))}
           </div>
           <div className="flex items-center gap-3">
-            <Link href="/#waitlist" className="hidden min-h-11 items-center rounded-full bg-gold px-5 text-sm font-bold text-teff shadow-[0_8px_28px_rgb(226_169_59_/_0.22)] sm:inline-flex">
-              Join the waitlist
+            <Link href={ctaHref} className="hidden min-h-11 items-center rounded-full bg-gold px-5 text-sm font-bold text-teff shadow-[0_8px_28px_rgb(226_169_59_/_0.22)] sm:inline-flex">
+              {ctaLabel}
             </Link>
             <button
               type="button"
@@ -116,8 +122,8 @@ export default function Nav({ appStoreUrl }: { appStoreUrl?: string }) {
                   {label}
                 </Link>
               ))}
-              <Link href="/#waitlist" onClick={() => setOpen(false)} className="mt-5 inline-flex min-h-12 items-center justify-center rounded-full bg-gold px-6 font-bold text-teff">
-                Join the waitlist
+              <Link href={ctaHref} onClick={() => setOpen(false)} className="mt-5 inline-flex min-h-12 items-center justify-center rounded-full bg-gold px-6 font-bold text-teff">
+                {ctaLabel}
               </Link>
             </Container>
           </m.div>

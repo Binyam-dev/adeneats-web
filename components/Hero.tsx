@@ -16,11 +16,12 @@ import KineticHeadline from "./cinematic/KineticHeadline";
 import MagneticButton, { MagneticLabel } from "./motion/MagneticButton";
 import SplitFlapWord from "./motion/SplitFlapWord";
 import { dishes } from "@/data/dishes";
+import StoreButtons from "./StoreButtons";
+import type { StoreLinks } from "@/lib/stores";
 
 const flapDishes = dishes.map((dish) => dish.name);
 
-export default function Hero({ appStoreUrl }: { appStoreUrl?: string }) {
-  void appStoreUrl;
+export default function Hero({ storeLinks }: { storeLinks?: StoreLinks | null }) {
   const reduced = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -81,7 +82,7 @@ export default function Hero({ appStoreUrl }: { appStoreUrl?: string }) {
           >
             <span lang="am" className="font-ethiopic text-xl text-gold">እንኳን ደህና መጡ</span>
             <span className="text-xs font-semibold uppercase tracking-[0.24em] text-injera-dim">
-              Coming to the DMV
+              {storeLinks ? "Now in the DMV" : "Coming to the DMV"}
             </span>
           </m.div>
           <KineticHeadline />
@@ -120,6 +121,7 @@ export default function Hero({ appStoreUrl }: { appStoreUrl?: string }) {
               Become a cook
             </Link>
           </m.div>
+          {storeLinks && <StoreButtons links={storeLinks} className="mt-5" />}
         </div>
 
         <div aria-hidden="true" className="relative z-10 hidden min-h-[42rem] lg:block [perspective:1200px]">

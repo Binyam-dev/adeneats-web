@@ -12,6 +12,7 @@ import HumanPayoffScene from "@/components/cinematic/HumanPayoffScene";
 import CommunityCTA from "@/components/cinematic/CommunityCTA";
 import RecipeDiscovery from "@/components/cinematic/RecipeDiscovery";
 import StoryInterlude from "@/components/cinematic/StoryInterlude";
+import { readStoreLinks } from "@/lib/stores";
 
 // Aden Eats is an online marketplace with no storefront, so it is an Organization and a
 // WebSite, not a LocalBusiness (which needs a street address and opening hours).
@@ -51,7 +52,7 @@ const structuredData = {
 };
 
 export default function Home() {
-  const appStoreUrl = process.env.APP_STORE_URL;
+  const storeLinks = readStoreLinks();
 
   return (
     <>
@@ -60,19 +61,19 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <Nav appStoreUrl={appStoreUrl} />
+      <Nav storeLinks={storeLinks} />
       <main id="main" className="flex-1">
-        <Hero appStoreUrl={appStoreUrl} />
+        <Hero storeLinks={storeLinks} />
         <FidelMarquee />
         <IngredientJourney />
         <CookStoryScene />
         <StoryInterlude />
-        <AnimatedOrderDemo />
+        <AnimatedOrderDemo live={Boolean(storeLinks)} />
         <HumanPayoffScene />
         <RecipeDiscovery />
         <CulturalStory />
         <CoffeeCeremony />
-        <CommunityCTA />
+        <CommunityCTA storeLinks={storeLinks} />
       </main>
       <Footer />
     </>

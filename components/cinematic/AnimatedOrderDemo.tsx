@@ -7,7 +7,7 @@ import { fulfillmentStatuses, orderSteps } from "@/data/cinematic";
 import Container from "@/components/Container";
 import SceneHeading from "./SceneHeading";
 
-export default function AnimatedOrderDemo() {
+export default function AnimatedOrderDemo({ live = false }: { live?: boolean }) {
   const reduced = useReducedMotion();
 
   return (
@@ -15,9 +15,9 @@ export default function AnimatedOrderDemo() {
       <Container>
         <SceneHeading
           chapter="04"
-          eyebrow="The future experience"
+          eyebrow={live ? "How an order works" : "The future experience"}
           title={<>From a story on your screen to <em className="text-berbere-ink">dinner at home.</em></>}
-          body="This interface is a clearly labeled product demonstration. Live meals, prices, ratings, availability, and ordering will arrive with the app."
+          body={live ? "This screen is a clearly labeled product demonstration with an example kitchen. Real meals, prices, and availability are in the app." : "This interface is a clearly labeled product demonstration. Live meals, prices, ratings, availability, and ordering will arrive with the app."}
           theme="light"
         />
 
@@ -25,7 +25,7 @@ export default function AnimatedOrderDemo() {
           <div className="relative mx-auto w-full max-w-[22rem] rounded-[2.8rem] border-[10px] border-teff bg-teff p-3 shadow-[0_40px_90px_rgb(35_24_18_/_0.28)]">
             <div className="rounded-[2rem] bg-teff-panel p-5 text-injera">
               <div className="mx-auto mb-6 h-1.5 w-16 rounded-full bg-injera/20" />
-              <p className="text-[0.65rem] font-bold uppercase tracking-[0.18em] text-gold">App concept · not live</p>
+              <p className="text-[0.65rem] font-bold uppercase tracking-[0.18em] text-gold">{live ? "Product demonstration" : "App concept · not live"}</p>
               <h3 className="mt-3 font-display text-3xl">Almaz’s kitchen</h3>
               <div className="relative mt-5 aspect-[16/10] overflow-hidden rounded-2xl border border-injera/10">
                 <Image
@@ -91,8 +91,8 @@ export default function AnimatedOrderDemo() {
               </ol>
             </div>
             <div className="mt-10 flex flex-wrap gap-3">
-              <Link href="/#waitlist" className="inline-flex min-h-13 items-center rounded-full bg-teff px-7 font-bold text-injera">
-                Get launch updates
+              <Link href={live ? "/#get-app" : "/#waitlist"} className="inline-flex min-h-13 items-center rounded-full bg-teff px-7 font-bold text-injera">
+                {live ? "Get the app" : "Get launch updates"}
               </Link>
               <Link href="/cooks#waitlist" className="inline-flex min-h-13 items-center rounded-full border border-teff/30 px-7 font-bold">
                 Become a cook

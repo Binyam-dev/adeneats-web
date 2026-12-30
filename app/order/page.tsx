@@ -1,3 +1,4 @@
+import { readStoreLinks } from "@/lib/stores";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Nav from "@/components/Nav";
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
 export const revalidate = 60;
 
 export default async function OrderPage() {
-  const appStoreUrl = process.env.APP_STORE_URL;
+  const storeLinks = readStoreLinks();
   const { data: cooks, error } = isUnconfiguredPreview()
     ? { data: [] as CookListing[], error: null }
     : await getServerSupabase()
@@ -32,7 +33,7 @@ export default async function OrderPage() {
 
   return (
     <>
-      <Nav appStoreUrl={appStoreUrl} />
+      <Nav storeLinks={storeLinks} />
 
       <main id="main" className="flex-1">
         <section className="py-20 sm:py-24">

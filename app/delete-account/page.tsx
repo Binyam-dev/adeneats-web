@@ -1,3 +1,4 @@
+import { readStoreLinks } from "@/lib/stores";
 import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
@@ -14,7 +15,7 @@ const SUPPORT_EMAIL = "support@adeneats.com";
 export default function DeleteAccountPage() {
   return (
     <>
-      <Nav appStoreUrl={process.env.APP_STORE_URL} />
+      <Nav storeLinks={readStoreLinks()} />
       <main id="main" className="flex-1 py-20">
         <Container className="max-w-[72ch]">
           <h1 className="text-display-lg font-display text-injera">
